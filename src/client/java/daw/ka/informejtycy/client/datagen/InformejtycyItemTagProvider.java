@@ -135,6 +135,10 @@ public class InformejtycyItemTagProvider extends FabricTagsProvider.ItemTagsProv
 		tag(ItemTags.HANGING_SIGNS)
 				.add(key(CustomBlocks.ISTANBUL_HANGING_SIGN.asItem()))
 				.add(key(CustomBlocks.ZARZYK_HANGING_SIGN.asItem()));
+		tag(ItemTags.CONCRETE)
+				.add(key(CustomBlocks.BIDON_CONCRETE.asItem()));
+		tag(ItemTags.CONCRETE_POWDERS)
+				.add(key(CustomBlocks.BIDON_CONCRETE_POWDER.asItem()));
 		tag(ItemTags.LEAVES)
 				.add(key(CustomBlocks.ISTANBUL_LEAVES.asItem()))
 				.add(key(CustomBlocks.ZARZYK_LEAVES.asItem()));

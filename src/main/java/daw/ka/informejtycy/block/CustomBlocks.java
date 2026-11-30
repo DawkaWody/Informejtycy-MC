@@ -5,7 +5,6 @@ import daw.ka.informejtycy.block.custom.BrainrotTableBlock;
 import daw.ka.informejtycy.block.custom.FacingBlock;
 import daw.ka.informejtycy.block.custom.FacingSandBlock;
 import daw.ka.informejtycy.block.custom.RecyclerBlock;
-import daw.ka.informejtycy.block.custom.ShapedBlock;
 import daw.ka.informejtycy.block.custom.TheoryForgeBlock;
 import daw.ka.informejtycy.block.custom.ZmysioSummoningBlock;
 import daw.ka.informejtycy.world.gen.tree.CustomTreeGrowers;
@@ -40,8 +39,8 @@ public class CustomBlocks {
     public static Block TRASH_CAN;
     public static Block SILVER_WOLF_BLOCK;
     public static Block GOLDEN_WOLF_BLOCK;
-	public static Block BIDON_BLOCK;
-	public static Block BIDON_CAP_BLOCK;
+	public static Block BIDON_CONCRETE;
+	public static Block BIDON_CONCRETE_POWDER;
     public static Block ZMYSIO_SUMMON_ANCHOR;
 	// Brainrots
 	public static Block BOMBARDINO_COCODRILO;
@@ -143,16 +142,16 @@ public class CustomBlocks {
             .requiresCorrectToolForDrops()
             .sound(SoundType.METAL)
             .noOcclusion();
-	public static final BlockBehaviour.Properties BIDON_BLOCK_SETTINGS = BlockBehaviour.Properties.of()
-			.strength(1.0f, 1.0f)
+	public static final BlockBehaviour.Properties BIDON_CONCRETE_SETTINGS = BlockBehaviour.Properties.of()
+			.mapColor(MapColor.GOLD)
+			.instrument(NoteBlockInstrument.BASEDRUM)
 			.requiresCorrectToolForDrops()
-			.sound(SoundType.METAL)
-			.noOcclusion();
-	public static final BlockBehaviour.Properties BIDON_CAP_BLOCK_SETTINGS = BlockBehaviour.Properties.of()
-			.strength(1.0f, 1.0f)
-			.requiresCorrectToolForDrops()
-			.sound(SoundType.METAL)
-			.noOcclusion();
+			.strength(1.8F);
+	public static final BlockBehaviour.Properties BIDON_CONCRETE_POWDER_SETTINGS = BlockBehaviour.Properties.of()
+			.mapColor(MapColor.GOLD)
+			.instrument(NoteBlockInstrument.SNARE)
+			.strength(0.5F)
+			.sound(SoundType.SAND);
 	// Brainrots
 	public static final BlockBehaviour.Properties BOMBARDINO_COCODRILO_SETTINGS = BlockBehaviour.Properties.of()
 			.strength(40f, 4.0f)
@@ -470,15 +469,16 @@ public class CustomBlocks {
 				DEFAULT_ITEM_SETTINGS,
 				CreativeModeTabs.BUILDING_BLOCKS
 		);
-		BIDON_BLOCK = InformejtycyRegistry.registerBlock("bidon_block",
-				BIDON_BLOCK_SETTINGS,
+		BIDON_CONCRETE = InformejtycyRegistry.registerBlock("bidon_concrete",
+				BIDON_CONCRETE_SETTINGS,
 				DEFAULT_ITEM_SETTINGS,
-				CreativeModeTabs.BUILDING_BLOCKS);
-		BIDON_CAP_BLOCK = InformejtycyRegistry.registerCustomBlock("bidon_cap_block",
-				BIDON_CAP_BLOCK_SETTINGS,
+				CreativeModeTabs.COLORED_BLOCKS);
+		BIDON_CONCRETE_POWDER = InformejtycyRegistry.registerCustomBlock("bidon_concrete_powder",
+				BIDON_CONCRETE_POWDER_SETTINGS,
 				DEFAULT_ITEM_SETTINGS,
-				CreativeModeTabs.BUILDING_BLOCKS,
-				properties -> new ShapedBlock(properties, CustomShapes.BIDON_CAP));
+				CreativeModeTabs.COLORED_BLOCKS,
+				properties -> new ConcretePowderBlock(BIDON_CONCRETE, properties)
+		);
         GLINIANKA_BLOCK = InformejtycyRegistry.registerCustomBlock("glinianka_block",
                 GLINIANKA_BLOCK_SETTINGS,
 				DEFAULT_ITEM_SETTINGS,

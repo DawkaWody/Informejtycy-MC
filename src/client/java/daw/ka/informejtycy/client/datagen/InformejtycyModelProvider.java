@@ -1,6 +1,5 @@
 package daw.ka.informejtycy.client.datagen;
 
-import daw.ka.informejtycy.InformejtycyRegistry;
 import daw.ka.informejtycy.block.CustomBlocks;
 import daw.ka.informejtycy.item.CustomItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -10,7 +9,6 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
-import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
@@ -22,7 +20,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import java.util.Map;
-import java.util.Optional;
 
 public class InformejtycyModelProvider extends FabricModelProvider {
 	private static final TexturedModel.Provider CUBE_PER_FACE = TexturedModel.createDefault(block -> new TextureMapping()
@@ -33,12 +30,6 @@ public class InformejtycyModelProvider extends FabricModelProvider {
 			.put(TextureSlot.WEST, TextureMapping.getBlockTexture(block, "_west"))
 			.put(TextureSlot.UP, TextureMapping.getBlockTexture(block, "_top"))
 			.put(TextureSlot.DOWN, TextureMapping.getBlockTexture(block, "_bottom")), ModelTemplates.CUBE);
-	private static final TexturedModel.Provider BIDON_CAP = TexturedModel.createDefault(block -> new TextureMapping()
-			.put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block, "_side"))
-			.put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_top"))
-			.put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(CustomBlocks.BIDON_BLOCK, "_top")),
-			new ModelTemplate(Optional.of(InformejtycyRegistry.id("block/template_bidon_cap")), Optional.empty(),
-					TextureSlot.SIDE, TextureSlot.TOP, TextureSlot.BOTTOM));
 
 	public InformejtycyModelProvider(FabricPackOutput output) {
 		super(output);
@@ -52,8 +43,8 @@ public class InformejtycyModelProvider extends FabricModelProvider {
 		createFacingCube(blockStateModelGenerator, CustomBlocks.RED_REGINA_SAND);
 		blockStateModelGenerator.createTrivialCube(CustomBlocks.SILVER_WOLF_BLOCK);
 		blockStateModelGenerator.createTrivialCube(CustomBlocks.GOLDEN_WOLF_BLOCK);
-		blockStateModelGenerator.createTrivialBlock(CustomBlocks.BIDON_BLOCK, TexturedModel.COLUMN);
-		blockStateModelGenerator.createTrivialBlock(CustomBlocks.BIDON_CAP_BLOCK, BIDON_CAP);
+		blockStateModelGenerator.createTrivialCube(CustomBlocks.BIDON_CONCRETE);
+		blockStateModelGenerator.createTrivialCube(CustomBlocks.BIDON_CONCRETE_POWDER);
 
 		blockStateModelGenerator.family(CustomBlocks.ISTANBUL_PLANKS)
 				.stairs(CustomBlocks.ISTANBUL_STAIRS)

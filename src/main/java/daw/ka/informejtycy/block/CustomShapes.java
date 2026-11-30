@@ -13,12 +13,6 @@ public class CustomShapes {
 		return Shapes.join(shape, INTERACTION_BOUNDS, BooleanOp.AND);
 	}
 
-	public static final VoxelShape BIDON_CAP = Shapes.or(
-			Block.box(0, 0, 0, 16, 3, 16),
-			Block.box(2, 3, 2, 14, 6, 14),
-			Block.box(5, 6, 5, 11, 9, 11),
-			Block.box(4, 9, 4, 12, 16, 12)
-	);
 	public static final VoxelShape RECYCLER = Shapes.or(
 			Block.box(2, 0, 2, 14, 24, 14),
 			Block.box(3, 24, 12, 13, 27, 14)
