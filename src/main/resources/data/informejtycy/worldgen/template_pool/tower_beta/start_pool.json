@@ -1,0 +1,15 @@
+{
+  "name": "informejtycy:tower_beta/start_pool",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "location": "informejtycy:tower_beta/tower_beta",
+        "processors": "minecraft:empty",
+        "projection": "rigid",
+        "element_type": "minecraft:single_pool_element"
+      }
+    }
+  ]
+}

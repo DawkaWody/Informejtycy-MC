@@ -123,6 +123,7 @@ public class InformejtycyModelProvider extends FabricModelProvider {
 		itemModelGenerator.generateFlatItem(CustomItems.CONCENTRATED_ZARZYK_GEL, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(CustomItems.DARK_GLOWSTONE_DUST, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(CustomItems.TALISMAN_OF_SHRIEK, ModelTemplates.FLAT_ITEM);
+		itemModelGenerator.generateFlatItem(CustomItems.NEW_TESTAMENT, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(CustomItems.VAPE, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(CustomItems.PLUS, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(CustomItems.RECYCLABLE_BOTTLE, ModelTemplates.FLAT_ITEM);
@@ -134,6 +135,7 @@ public class InformejtycyModelProvider extends FabricModelProvider {
         itemModelGenerator.generateFlatItem(CustomItems.ZALEWIX_BEAT_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(CustomItems.STELLA_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
 		itemModelGenerator.generateFlatItem(CustomItems.MEGAMIKSKLASA2_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
+		itemModelGenerator.generateFlatItem(CustomItems.SAHUR_MUSIC_DISC, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(CustomItems.ZMYSIO_ELYTRA, ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(CustomItems.ZMYSIO_CHESTPLATE, ModelTemplates.FLAT_ITEM);
 

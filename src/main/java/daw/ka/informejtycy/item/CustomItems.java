@@ -39,6 +39,7 @@ public class CustomItems {
 	public static Item RECYCLABLE_BOTTLE;
 	public static Item RARE_RECYCLABLE_BOTTLE;
 	public static Item ALPHA_WOLF_MASK;
+	public static Item NEW_TESTAMENT;
 	// Music discs
 	public static Item RIDE_THE_LIGHTNING_MUSIC_DISC;
 	public static Item HOLY_WARS_MUSIC_DISC;
@@ -47,6 +48,7 @@ public class CustomItems {
     public static Item ZALEWIX_BEAT_MUSIC_DISC;
 	public static Item STELLA_MUSIC_DISC;
 	public static Item MEGAMIKSKLASA2_MUSIC_DISC;
+	public static Item SAHUR_MUSIC_DISC;
 	// Informejtycy toolset
 	public static Item INFORMEJTYCY_SWORD;
 	public static Item INFORMEJTYCY_PICKAXE;
@@ -92,6 +94,7 @@ public class CustomItems {
     public static final Item.Properties PLUS_SETTINGS = new Item.Properties().stacksTo(64).fireResistant().rarity(Rarity.UNCOMMON);
 	public static final Item.Properties RECYCLABLE_BOTTLE_SETTINGS = new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON);
 	public static final Item.Properties RARE_RECYCLABLE_BOTTLE_SETTINGS = new Item.Properties().stacksTo(1).rarity(Rarity.RARE);
+	public static final Item.Properties NEW_TESTAMENT_SETTINGS = new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON);
     // Music discs
 	public static final Item.Properties RIDE_THE_LIGHTNING_MUSIC_DISC_SETTINGS = new Item.Properties().jukeboxPlayable(CustomSounds.RIDE_THE_LIGHTNING_KEY).stacksTo(1).fireResistant().rarity(Rarity.UNCOMMON);
 	public static final Item.Properties HOLY_WARS_MUSIC_DISC_SETTINGS = new Item.Properties().jukeboxPlayable(CustomSounds.HOLY_WARS_KEY).stacksTo(1).rarity(Rarity.UNCOMMON);
@@ -100,6 +103,7 @@ public class CustomItems {
 	public static final Item.Properties ZALEWIX_BEAT_MUSIC_DISC_SETTINGS = new Item.Properties().jukeboxPlayable(CustomSounds.ZALEWIX_BEAT_KEY).stacksTo(1).rarity(Rarity.UNCOMMON);
     public static final Item.Properties STELLA_MUSIC_DISC_SETTINGS = new Item.Properties().jukeboxPlayable(CustomSounds.STELLA_KEY).stacksTo(1).rarity(Rarity.UNCOMMON);
 	public static final Item.Properties MEGAMIKSKLASA2_MUSIC_DISC_SETTINGS = new Item.Properties().jukeboxPlayable(CustomSounds.MEGAMIKSKLASA2_KEY).stacksTo(1).rarity(Rarity.UNCOMMON);
+	public static final Item.Properties SAHUR_MUSIC_DISC_SETTINGS = new Item.Properties().jukeboxPlayable(CustomSounds.SAHUR_KEY).stacksTo(1).rarity(Rarity.UNCOMMON);
 	// Informejtycy toolset
 	public static final Item.Properties INFORMEJTYCY_SWORD_SETTINGS = new Item.Properties().sword(CustomToolMaterials.INFORMEJTYCY, 3, -2.4F);
 	public static final Item.Properties INFORMEJTYCY_PICKAXE_SETTINGS = new Item.Properties().pickaxe(CustomToolMaterials.INFORMEJTYCY, 1, -2.8F);
@@ -159,6 +163,7 @@ public class CustomItems {
 		RECYCLABLE_BOTTLE = InformejtycyRegistry.registerItem("recyclable_bottle", RECYCLABLE_BOTTLE_SETTINGS, CreativeModeTabs.INGREDIENTS);
 		RARE_RECYCLABLE_BOTTLE = InformejtycyRegistry.registerItem("rare_recyclable_bottle", RARE_RECYCLABLE_BOTTLE_SETTINGS, CreativeModeTabs.INGREDIENTS);
 		ALPHA_WOLF_MASK = InformejtycyRegistry.registerItem("alpha_wolf_mask", ALPHA_WOLF_MASK_SETTINGS, CreativeModeTabs.COMBAT);
+		NEW_TESTAMENT = InformejtycyRegistry.registerCustomItem("new_testament", NEW_TESTAMENT_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES, NewTestamentItem.class);
         // Music discs
 		RIDE_THE_LIGHTNING_MUSIC_DISC = InformejtycyRegistry.registerItem("music_disc_ride_the_lightning", RIDE_THE_LIGHTNING_MUSIC_DISC_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES);
 		HOLY_WARS_MUSIC_DISC = InformejtycyRegistry.registerItem("music_disc_holy_wars", HOLY_WARS_MUSIC_DISC_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES);
@@ -167,6 +172,7 @@ public class CustomItems {
 		ZALEWIX_BEAT_MUSIC_DISC = InformejtycyRegistry.registerItem("music_disc_zalewix_beat", ZALEWIX_BEAT_MUSIC_DISC_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES);
 		STELLA_MUSIC_DISC = InformejtycyRegistry.registerItem("music_disc_stella", STELLA_MUSIC_DISC_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES);
 		MEGAMIKSKLASA2_MUSIC_DISC = InformejtycyRegistry.registerItem("music_disc_megamiksklasa2", MEGAMIKSKLASA2_MUSIC_DISC_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES);
+		SAHUR_MUSIC_DISC = InformejtycyRegistry.registerItem("music_disc_sahur", SAHUR_MUSIC_DISC_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES);
         // Informejtycy toolset
 		INFORMEJTYCY_SWORD = InformejtycyRegistry.registerItem("informejtycy_sword", INFORMEJTYCY_SWORD_SETTINGS, CreativeModeTabs.COMBAT);
 		INFORMEJTYCY_PICKAXE = InformejtycyRegistry.registerItem("informejtycy_pickaxe", INFORMEJTYCY_PICKAXE_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES);

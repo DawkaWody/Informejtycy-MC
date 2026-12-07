@@ -10,7 +10,8 @@
     "MixinElytraBuff",
     "StructurePoolAccessor",
     "MixinArmorCap",
-    "MixinArmorProtection"
+    "MixinArmorProtection",
+    "MixinStructureTemplateLeash"
   ],
   "injectors": {
     "defaultRequire": 1

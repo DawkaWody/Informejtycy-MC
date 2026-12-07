@@ -128,7 +128,6 @@ public class InformejtycyClient implements ClientModInitializer {
 							.withStyle(style -> style.withColor(ChatFormatting.GRAY)));
 					break;
 				case "zarzyk_gel_bottle":
-				case "zarzyk_gel":
 					lines.add(Component.translatable("tooltip.informejtycy.zarzyk_gel_bottle.line1")
 							.withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(true)));
 					lines.add(Component.translatable("tooltip.informejtycy.zarzyk_gel_bottle.line2")
@@ -142,6 +141,14 @@ public class InformejtycyClient implements ClientModInitializer {
 					lines.add(Component.translatable("tooltip.informejtycy.recyclable_bottle")
 							.withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(true)));
 					break;
+				case "vape":
+					lines.add(Component.translatable("tooltip.informejtycy.vape")
+							.withStyle(style -> style.withColor(ChatFormatting.GRAY)));
+				case "new_testament":
+					lines.add(Component.translatable("tooltip.informejtycy.new_testament.line1")
+							.withStyle(style -> style.withColor(ChatFormatting.AQUA).withItalic(true)));
+					lines.add(Component.translatable("tooltip.informejtycy.new_testament.line2")
+							.withStyle(style -> style.withColor(ChatFormatting.AQUA).withItalic(true)));
 				default:
 					break;
 			}

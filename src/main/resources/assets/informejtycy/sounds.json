@@ -88,6 +88,14 @@
       }
     ]
   },
+  "sahur": {
+    "sounds": [
+      {
+        "name": "informejtycy:sahur",
+        "stream": true
+      }
+    ]
+  },
   "wolf_voice": {
     "sounds": [
       {

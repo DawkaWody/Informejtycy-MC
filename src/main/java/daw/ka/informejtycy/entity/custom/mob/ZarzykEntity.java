@@ -65,7 +65,8 @@ public class ZarzykEntity extends Animal implements NeutralMob {
     }
     
     public @Nullable AgeableMob getBreedOffspring(final @NonNull ServerLevel level, final @NonNull AgeableMob partner) {
-        level.addFreshEntity(new ItemEntity(level, this.getX(), this.getY(), this.getZ(), new ItemStack(Items.GOLD_INGOT, 5)));
+        if (this.random.nextFloat() < 0.25f)
+            level.addFreshEntity(new ItemEntity(level, this.getX(), this.getY(), this.getZ(), new ItemStack(CustomItems.NEW_TESTAMENT)));
         return CustomEntities.ZARZYK.create(level, EntitySpawnReason.BREEDING);
     }
 

@@ -5,9 +5,9 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 ### Stambuł
 - [x] Zestawy drewna - istanbul, zarzyk
 - [x] Generacja drzew
-- [ ] Boss - Wilk Alfa
+- [ ] Boss - Wilk Alfa (prawie gotowy)
 - [ ] Features (nwm jakie)
-- [ ] Biomy (nwm jakie)
+- [ ] Biomy
 - [ ] Generacja
 - [ ] Struktury
 - [ ] Portal
@@ -16,6 +16,8 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 - [x] Rozmnażanie Zarzyków
 - [x] Vape
 - [x] Ranking kaucji
+- [x] Zmysio chestplate
+- [x] Zei-linsky's Drumstick
 
 ### Poprawki i ulepszenia
 - [x] Poprawki anticheata

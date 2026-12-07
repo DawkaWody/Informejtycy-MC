@@ -75,6 +75,7 @@ public class CustomItemGroups {
 				entries.accept(CustomItems.PLUS);
 				entries.accept(CustomItems.RECYCLABLE_BOTTLE);
 				entries.accept(CustomItems.RARE_RECYCLABLE_BOTTLE);
+				entries.accept(CustomItems.NEW_TESTAMENT);
 				entries.accept(CustomItems.RIDE_THE_LIGHTNING_MUSIC_DISC);
 				entries.accept(CustomItems.HOLY_WARS_MUSIC_DISC);
 				entries.accept(CustomItems.YOU_MUST_BURN_MUSIC_DISC);
@@ -82,6 +83,7 @@ public class CustomItemGroups {
                 entries.accept(CustomItems.ZALEWIX_BEAT_MUSIC_DISC);
 				entries.accept(CustomItems.STELLA_MUSIC_DISC);
 				entries.accept(CustomItems.MEGAMIKSKLASA2_MUSIC_DISC);
+				entries.accept(CustomItems.SAHUR_MUSIC_DISC);
 				entries.accept(CustomItems.INFORMEJTYCY_SWORD);
 				entries.accept(CustomItems.INFORMEJTYCY_PICKAXE);
 				entries.accept(CustomItems.INFORMEJTYCY_SHOVEL);

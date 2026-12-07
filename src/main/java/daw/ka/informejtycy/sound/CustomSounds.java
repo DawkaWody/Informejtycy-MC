@@ -22,6 +22,7 @@ public class CustomSounds {
     public static SoundEvent ZALEWIX_BEAT;
 	public static SoundEvent STELLA;
 	public static SoundEvent MEGAMIKSKLASA2;
+	public static SoundEvent SAHUR;
 
 	public static final ResourceKey<JukeboxSong> RIDE_THE_LIGHTNING_KEY = ResourceKey.create(Registries.JUKEBOX_SONG,
 			InformejtycyRegistry.id("ride_the_lightning"));
@@ -37,6 +38,8 @@ public class CustomSounds {
 			InformejtycyRegistry.id("stella"));
 	public static final ResourceKey<JukeboxSong> MEGAMIKSKLASA2_KEY = ResourceKey.create(Registries.JUKEBOX_SONG,
 			InformejtycyRegistry.id("megamiksklasa2"));
+	public static final ResourceKey<JukeboxSong> SAHUR_KEY = ResourceKey.create(Registries.JUKEBOX_SONG,
+			InformejtycyRegistry.id("sahur"));
 
 	public static void registerAll() {
 		MENU_AUDIO = InformejtycyRegistry.registerSoundEvent("menu_audio");
@@ -54,5 +57,6 @@ public class CustomSounds {
         ZALEWIX_BEAT = InformejtycyRegistry.registerSoundEvent("zalewix_beat");
 		STELLA = InformejtycyRegistry.registerSoundEvent("stella");
 		MEGAMIKSKLASA2 = InformejtycyRegistry.registerSoundEvent("megamiksklasa2");
+		SAHUR = InformejtycyRegistry.registerSoundEvent("sahur");
 	}
 }
