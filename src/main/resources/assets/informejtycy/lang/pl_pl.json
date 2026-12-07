@@ -176,6 +176,8 @@
   "entity.informejtycy.zmysio_boss": "Zmysio",
   "entity.informejtycy.alpha_wolf_boss": "Wilk Alfa",
   "entity.informejtycy.alpha_wolf_boss.stolen_item": "\"Weź odłóż w końcu ten telefon\"",
+  "entity.informejtycy.alpha_wolf_boss.damage_board": "Zadane obrażenia",
+  "entity.informejtycy.alpha_wolf_boss.reward": "%s zadał najwięcej obrażeń wilkowi (%s HP) i otrzymuje %s!",
   "entity.informejtycy.alpha_wolf_minion": "Zaleś",
   "entity.informejtycy.zarzyk": "Zarzyk",
 

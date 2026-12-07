@@ -5,11 +5,11 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 ### Stambuł
 - [x] Zestawy drewna - istanbul, zarzyk
 - [x] Generacja drzew
-- [ ] Boss - Wilk Alfa (prawie gotowy)
+- [ ] Boss - Wilk Alfa (parametry do zmiany)
 - [ ] Features (nwm jakie)
 - [ ] Biomy
 - [ ] Generacja
-- [ ] Struktury
+- [ ] Struktury (prawie gotowe - antek się leni)
 - [ ] Portal
 
 ### Nowe funkcje

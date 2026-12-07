@@ -35,6 +35,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -60,8 +61,10 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 public class AlphaWolfEntity extends Monster {
@@ -91,6 +94,12 @@ public class AlphaWolfEntity extends Monster {
 	private static final int VOICE_COOLDOWN = 140;
 	private static final int VOICE_CHANCE = 60;
 
+	public static final float REGEN_PLAYER_RADIUS = 20.0f;
+	public static final float REGEN_BASE_AMOUNT = 0.5f;
+	public static final float REGEN_HEALING_FACTOR = 0.75f;
+	public static final int REGEN_INTERVAL = 20;
+	private static final int DAMAGE_BOARD_SYNC_INTERVAL = 5;
+
 	private final ServerBossEvent bossBar = new ServerBossEvent(UUID.randomUUID(), this.getDisplayName(),
 			BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
 
@@ -99,6 +108,7 @@ public class AlphaWolfEntity extends Monster {
 	private int phaseTicks;
 	private final List<AlphaWolfShockwave> shockwaves = new ArrayList<>();
 	private final AlphaWolfThreat threat = new AlphaWolfThreat();
+	private final AlphaWolfDamageBoard damageBoard = new AlphaWolfDamageBoard();
 	private DamageSource killer;
 	private UUID killerId;
 	private boolean carryingStolenItem;
@@ -161,6 +171,7 @@ public class AlphaWolfEntity extends Monster {
 		if (getPhase() == AlphaWolfPhase.DEAD && getKillerId() != null) {
 			output.putString("KillerId", getKillerId().toString());
 		}
+		damageBoard.save(output);
 	}
 
 	@Override
@@ -176,6 +187,8 @@ public class AlphaWolfEntity extends Monster {
 		killerId = null;
 		String killerIdStr = input.getStringOr("KillerId", "");
 		if (!killerIdStr.isEmpty()) killerId = UUID.fromString(killerIdStr);
+		damageBoard.load(input);
+		setRemainingFireTicks(getRemainingFireTicks());
 	}
 
 	@Override
@@ -220,8 +233,31 @@ public class AlphaWolfEntity extends Monster {
 			});
 		}
 
+		regenerate();
 		bossBar.setVisible(phase != AlphaWolfPhase.STATUE);
 		bossBar.setProgress(getHealth() / getMaxHealth());
+		if (tickCount % DAMAGE_BOARD_SYNC_INTERVAL == 0) syncDamageBoard(level);
+	}
+
+	private void regenerate() {
+		if (getPhase().invulnerable || tickCount % REGEN_INTERVAL != 0 || getHealth() >= getMaxHealth()) return;
+		heal(regenAmount(playersAround()));
+	}
+
+	public static float regenAmount(int players) {
+		return REGEN_BASE_AMOUNT * (1 + REGEN_HEALING_FACTOR * Math.max(players - 1, 0));
+	}
+
+	public int playersAround() {
+		return level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(REGEN_PLAYER_RADIUS),
+				player -> player.isAlive() && EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(player)
+						&& distanceToSqr(player) <= REGEN_PLAYER_RADIUS * REGEN_PLAYER_RADIUS).size();
+	}
+
+	private void syncDamageBoard(ServerLevel level) {
+		AlphaWolfPhase phase = getPhase();
+		boolean shown = phase != AlphaWolfPhase.STATUE && phase != AlphaWolfPhase.DEAD;
+		damageBoard.sync(level, shown ? bossBar.getPlayers() : List.of());
 	}
 
 	@Override
@@ -249,14 +285,19 @@ public class AlphaWolfEntity extends Monster {
 		if ((phase.invulnerable || isShielded() || source.getEntity() == this) && !forced) return false;
 
 		if (forced || (phase == AlphaWolfPhase.UNMASKED && getHealth() - amount <= 0)) {
+			if (source.getEntity() instanceof Player player) damageBoard.add(player, getHealth());
 			killer = source;
 			initiateDeath(level);
 			return false;
 		}
 
 		if (phase != AlphaWolfPhase.UNMASKED) amount = Math.min(amount, getHealth() - 1f);
+		float healthBefore = getHealth();
 		boolean hurt = super.hurtServer(level, source, amount);
-		if (hurt && source.getEntity() instanceof Player player) threat.add(player, amount);
+		if (hurt && source.getEntity() instanceof Player player) {
+			threat.add(player, amount);
+			damageBoard.add(player, healthBefore - getHealth());
+		}
 
 		float health = getHealth() / getMaxHealth();
 		if (phase == AlphaWolfPhase.SITTING && health <= SITTING_ENDS_AT) {
@@ -293,6 +334,7 @@ public class AlphaWolfEntity extends Monster {
 
 	private void initiateDeath(ServerLevel level) {
 		bossBar.removeAllPlayers();
+		damageBoard.hideAll(level);
 		setShielded(false);
 		minions().forEach(minion -> minion.kill(level));
 		setPhase(AlphaWolfPhase.DEAD);
@@ -308,7 +350,41 @@ public class AlphaWolfEntity extends Monster {
 	}
 
 	private void die(ServerLevel level) {
+		rewardTopDamager(level);
 		super.hurtServer(level, killer != null ? killer : loadedKiller(level), getMaxHealth());
+	}
+
+	private void rewardTopDamager(ServerLevel level) {
+		AlphaWolfDamageBoard.Entry top = damageBoard.top();
+		if (top == null) return;
+
+		ItemStack reward = new ItemStack(CustomItems.DRUMSTICK_SWORD);
+		Component message = Component.translatable("entity.informejtycy.alpha_wolf_boss.reward",
+				top.name(), Math.round(top.damage()), reward.getDisplayName());
+		ServerPlayer winner = level.getServer().getPlayerList().getPlayer(top.id());
+		if (winner != null && winner.isAlive()) {
+			if (!winner.getInventory().add(reward)) {
+				ItemEntity dropped = winner.createItemStackToDrop(reward, false, true);
+				if (dropped != null) level.addFreshEntity(dropped);
+			}
+		} else {
+			ItemEntity dropped = spawnAtLocation(level, reward);
+			if (dropped != null) dropped.setExtendedLifetime();
+		}
+
+		Set<ServerPlayer> recipients = new HashSet<>();
+		for (AlphaWolfDamageBoard.Entry entry : damageBoard.entries()) {
+			ServerPlayer player = level.getServer().getPlayerList().getPlayer(entry.id());
+			if (player != null) recipients.add(player);
+		}
+		for (ServerPlayer player : level.players()) {
+			if (distanceToSqr(player) <= ATTACK_RADIUS * ATTACK_RADIUS * 4) recipients.add(player);
+		}
+		recipients.forEach(player -> player.sendSystemMessage(message));
+	}
+
+	public AlphaWolfDamageBoard getDamageBoard() {
+		return damageBoard;
 	}
 
 	private DamageSource loadedKiller(ServerLevel level) {
@@ -456,6 +532,7 @@ public class AlphaWolfEntity extends Monster {
 	public void stopSeenByPlayer(@NonNull ServerPlayer player) {
 		super.stopSeenByPlayer(player);
 		bossBar.removePlayer(player);
+		if (level() instanceof ServerLevel level) syncDamageBoard(level);
 	}
 
 	public static AttributeSupplier.Builder createAttributes() {
@@ -516,6 +593,16 @@ public class AlphaWolfEntity extends Monster {
 	public @NonNull EntityDimensions getDefaultDimensions(@NonNull Pose pose) {
 		AlphaWolfPhase phase = getPhase();
 		return EntityDimensions.scalable(phase.width, phase.height);
+	}
+
+	@Override
+	public boolean fireImmune() {
+		return true;
+	}
+
+	@Override
+	public void setRemainingFireTicks(int ticks) {
+		super.setRemainingFireTicks(Math.min(ticks, 0));
 	}
 
 	@Override

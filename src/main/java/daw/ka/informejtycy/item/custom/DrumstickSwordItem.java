@@ -1,5 +1,7 @@
 package daw.ka.informejtycy.item.custom;
 
+import daw.ka.informejtycy.util.CustomDamageTypes;
+import daw.ka.informejtycy.util.DamageHelper;
 import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -25,10 +27,7 @@ public class DrumstickSwordItem extends AlwaysGlintItem {
             float blockedDamage = baseDamage - armoredDamage;
             if (blockedDamage <= 0) return;
             int bonusDamage = Math.round(blockedDamage * ARMOR_IGNORE_PERCENTAGE);
-            int regen = target.getInvulnerableTime();
-            target.setInvulnerableTime(0);
-            target.hurtServer(world, attacker.damageSources().playerAttack(player), bonusDamage);
-            target.setInvulnerableTime(regen);
+            DamageHelper.hurtIgnoringCooldown(world, target, CustomDamageTypes.source(world, CustomDamageTypes.DRUMSTICK_PIERCE, player), bonusDamage);
         }
     }
 }

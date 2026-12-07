@@ -1,6 +1,7 @@
 package daw.ka.informejtycy.entity.custom.projectile;
 
 import daw.ka.informejtycy.entity.CustomEntities;
+import daw.ka.informejtycy.util.DamageHelper;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.entity.Entity;
@@ -63,12 +64,11 @@ public class MilkProjectileEntity extends Projectile {
         if (this.getOwner() instanceof LivingEntity livingEntity) {
             Entity entity = entityHitResult.getEntity();
             DamageSource damageSource = this.damageSources().spit(this, livingEntity);
-            int regen = entity.getInvulnerableTime();
-            if (this.ignoresInvulnerability) entity.setInvulnerableTime(0);
-            if (this.level() instanceof ServerLevel serverWorld && entity.hurtServer(serverWorld, damageSource, DAMAGE)) {
+            if (this.level() instanceof ServerLevel serverWorld && (this.ignoresInvulnerability
+                    ? DamageHelper.hurtIgnoringCooldown(serverWorld, entity, damageSource, DAMAGE)
+                    : entity.hurtServer(serverWorld, damageSource, DAMAGE))) {
                 EnchantmentHelper.doPostAttackEffects(serverWorld, livingEntity, damageSource);
             }
-            if (this.ignoresInvulnerability) entity.setInvulnerableTime(regen);
         }
     }
 

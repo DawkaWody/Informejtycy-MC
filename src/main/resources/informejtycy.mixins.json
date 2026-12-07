@@ -11,7 +11,8 @@
     "StructurePoolAccessor",
     "MixinArmorCap",
     "MixinArmorProtection",
-    "MixinStructureTemplateLeash"
+    "MixinStructureTemplateLeash",
+    "LivingEntityAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
