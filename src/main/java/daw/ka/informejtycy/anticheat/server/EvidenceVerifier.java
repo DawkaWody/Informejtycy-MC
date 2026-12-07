@@ -333,12 +333,12 @@ public final class EvidenceVerifier {
 
     private static boolean isAllowed(AnticheatConfig.ConfigData config, Evidence.ModEntry mod,
                                      Map<String, String> parents) {
-        if (config.allowedIds.contains(mod.id)) {
-            return true;
+        String expected = config.allowedHashes.get(mod.id);
+        if (expected != null) {
+            return expected.equals(mod.hash);
         }
 
-        String expected = config.allowedHashes.get(mod.id);
-        if (expected != null && expected.equals(mod.hash)) {
+        if (config.allowedIds.contains(mod.id)) {
             return true;
         }
 
