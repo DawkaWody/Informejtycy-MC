@@ -20,7 +20,7 @@ import org.jspecify.annotations.NonNull;
 
 public class CigaretteProjectileEntity extends Projectile {
     public static final double GRAVITY = 0.01;
-    private static final float DAMAGE = 5.0f;
+    private static final float DAMAGE = 11.0f;
     private static final float BURN_SECONDS = 3.0f;
 
     public CigaretteProjectileEntity(EntityType<? extends Projectile> entityType, Level world) {

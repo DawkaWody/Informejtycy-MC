@@ -9,7 +9,7 @@ import net.minecraft.world.entity.LivingEntity;
 public class GroundPunchGoal extends ActionGoal {
 	private static final int COOLDOWN = 120;
 	private static final float RANGE = 10.0f;
-	private static final int UNMASKED_WAVES = 3;
+	private static final int UNMASKED_WAVES = 2;
 	private static final int WAVE_GAP_TICKS = 14;
 
 	public GroundPunchGoal(AlphaWolfEntity wolf) {

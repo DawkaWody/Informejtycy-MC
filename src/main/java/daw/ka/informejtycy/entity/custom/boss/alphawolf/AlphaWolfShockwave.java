@@ -19,7 +19,7 @@ public class AlphaWolfShockwave {
 	private static final float WIDTH = 1.5f;
 	private static final float MAX_RADIUS = 12.0f;
 	private static final float MAX_HEIGHT_DIFFERENCE = 3.0f;
-	private static final float DAMAGE = 12.0f;
+	private static final float DAMAGE = 40.0f;
 	private static final float KNOCKBACK = 1.4f;
 
 	private final AlphaWolfEntity wolf;

@@ -22,7 +22,7 @@ import org.jspecify.annotations.NonNull;
 
 public class RockProjectileEntity extends Projectile {
     public static final double GRAVITY = 0.03;
-    private static final float DAMAGE = 14.0f;
+    private static final float DAMAGE = 32.0f;
 
     public RockProjectileEntity(EntityType<? extends Projectile> entityType, Level world) {
         super(entityType, world);
