@@ -95,10 +95,12 @@ public class AlphaWolfEntity extends Monster {
 	private static final int VOICE_CHANCE = 60;
 
 	public static final float REGEN_PLAYER_RADIUS = 20.0f;
-	public static final float REGEN_BASE_AMOUNT = 0.5f;
-	public static final float REGEN_HEALING_FACTOR = 0.75f;
+	public static final float REGEN_BASE_AMOUNT = 0.25f;
+	public static final float REGEN_HEALING_FACTOR = 0.5f;
 	public static final int REGEN_INTERVAL = 20;
 	private static final int DAMAGE_BOARD_SYNC_INTERVAL = 5;
+
+	private static final float INCOMING_DAMAGE_DIVISOR = 9.0f;
 
 	private final ServerBossEvent bossBar = new ServerBossEvent(UUID.randomUUID(), this.getDisplayName(),
 			BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
@@ -283,6 +285,8 @@ public class AlphaWolfEntity extends Monster {
 
 		boolean forced = source.is(DamageTypeTags.BYPASSES_INVULNERABILITY);
 		if ((phase.invulnerable || isShielded() || source.getEntity() == this) && !forced) return false;
+
+		if (!forced) amount /= INCOMING_DAMAGE_DIVISOR;
 
 		if (forced || (phase == AlphaWolfPhase.UNMASKED && getHealth() - amount <= 0)) {
 			if (source.getEntity() instanceof Player player) damageBoard.add(player, getHealth());
@@ -537,9 +541,9 @@ public class AlphaWolfEntity extends Monster {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Mob.createMobAttributes()
-				.add(Attributes.MAX_HEALTH, 300.0)
+				.add(Attributes.MAX_HEALTH, 1024.0)
 				.add(Attributes.MOVEMENT_SPEED, 0.25)
-				.add(Attributes.ATTACK_DAMAGE, 7.0)
+				.add(Attributes.ATTACK_DAMAGE, 16.0)
 				.add(Attributes.KNOCKBACK_RESISTANCE, 1.0)
 				.add(Attributes.FOLLOW_RANGE, ATTACK_RADIUS)
 				.add(Attributes.SCALE, AlphaWolfPhase.STATUE.scale)

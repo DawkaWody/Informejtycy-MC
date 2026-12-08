@@ -10,7 +10,7 @@ public class KickGoal extends ActionGoal {
 	private static final int COOLDOWN = 80;
 	private static final float START_RANGE = 5.5f;
 	private static final float HIT_RANGE = 6.5f;
-	private static final float DAMAGE = 10.0f;
+	private static final float DAMAGE = 34.0f;
 	private static final float KNOCKBACK = 2.0f;
 
 	public KickGoal(AlphaWolfEntity wolf) {

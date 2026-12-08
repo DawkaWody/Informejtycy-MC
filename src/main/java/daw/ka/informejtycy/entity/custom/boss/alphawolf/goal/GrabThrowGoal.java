@@ -16,7 +16,7 @@ public class GrabThrowGoal extends ActionGoal {
 	private static final int COOLDOWN = 240;
 	private static final float START_RANGE = 5.5f;
 	private static final float GRAB_RANGE = 7.0f;
-	private static final float GRAB_DAMAGE = 4.0f;
+	private static final float GRAB_DAMAGE = 18.0f;
 	private static final int THROW_TICK = 20;
 	private static final float GROUP_RADIUS = 6.0f;
 	private static final float RANDOM_MIN_DISTANCE = 10.0f;

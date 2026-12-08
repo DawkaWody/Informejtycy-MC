@@ -18,7 +18,7 @@ import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 public class MeteorProjectileEntity extends Projectile {
-    private static final float DAMAGE = 14.0f;
+    private static final float DAMAGE = 30.0f;
     private static final float BLAST_RADIUS = 3.0f;
     private static final float BURN_SECONDS = 4.0f;
     private static final int WARNING_POINTS = 14;
