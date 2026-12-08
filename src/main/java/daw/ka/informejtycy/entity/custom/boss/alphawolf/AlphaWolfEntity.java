@@ -95,12 +95,12 @@ public class AlphaWolfEntity extends Monster {
 	private static final int VOICE_CHANCE = 60;
 
 	public static final float REGEN_PLAYER_RADIUS = 20.0f;
-	public static final float REGEN_BASE_AMOUNT = 0.5f;
-	public static final float REGEN_HEALING_FACTOR = 0.75f;
+	public static final float REGEN_BASE_AMOUNT = 0.25f;
+	public static final float REGEN_HEALING_FACTOR = 0.5f;
 	public static final int REGEN_INTERVAL = 20;
 	private static final int DAMAGE_BOARD_SYNC_INTERVAL = 5;
 
-	private static final float INCOMING_DAMAGE_DIVISOR = 10.0f;
+	private static final float INCOMING_DAMAGE_DIVISOR = 9.0f;
 
 	private final ServerBossEvent bossBar = new ServerBossEvent(UUID.randomUUID(), this.getDisplayName(),
 			BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.NOTCHED_6);
