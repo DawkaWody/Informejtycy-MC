@@ -144,11 +144,13 @@ public class InformejtycyClient implements ClientModInitializer {
 				case "vape":
 					lines.add(Component.translatable("tooltip.informejtycy.vape")
 							.withStyle(style -> style.withColor(ChatFormatting.GRAY)));
+					break;
 				case "new_testament":
 					lines.add(Component.translatable("tooltip.informejtycy.new_testament.line1")
 							.withStyle(style -> style.withColor(ChatFormatting.AQUA).withItalic(true)));
 					lines.add(Component.translatable("tooltip.informejtycy.new_testament.line2")
 							.withStyle(style -> style.withColor(ChatFormatting.AQUA).withItalic(true)));
+					break;
 				default:
 					break;
 			}
