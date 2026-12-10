@@ -1,0 +1,27 @@
+{
+  "parent": "informejtycy:find_zmysio_fortress",
+  "criteria": {
+    "used_testament_on_zmysio": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.informejtycy.use_testament_on_zmysio.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "informejtycy:new_testament"
+    },
+    "title": {
+      "translate": "advancements.informejtycy.use_testament_on_zmysio.title"
+    }
+  },
+  "requirements": [
+    [
+      "used_testament_on_zmysio"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
+

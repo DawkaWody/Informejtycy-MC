@@ -5,7 +5,7 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 ### Stambuł
 - [x] Zestawy drewna - istanbul, zarzyk
 - [x] Generacja drzew
-- [ ] Boss - Wilk Alfa (parametry do zmiany)
+- [x] Boss - Wilk Alfa
 - [ ] Features (nwm jakie)
 - [ ] Biomy
 - [ ] Generacja
@@ -15,16 +15,19 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 ### Nowe funkcje
 - [x] Rozmnażanie Zarzyków
 - [x] Vape
+- [x] Testamentowanie
 - [x] Ranking kaucji
 - [x] Zmysio chestplate
 - [x] Zei-linsky's Drumstick
 
 ### Poprawki i ulepszenia
 - [x] Poprawki anticheata
+- [ ] Więcej poprawek anticheata
 - [x] Zoptymalizowanie wideo na ekranie głównym
 - [x] Naprawienie błędów w kodzie zmysia
 - [x] Ograniczenie dropów dark glowstone'a do 4
 - [x] Skalowanie loga w menu opcji
+- [ ] Rebalance na bronie: mace i spear
 - [ ] Różne inne bugi
 
 ## Buildowanie (tutorial dla debili)

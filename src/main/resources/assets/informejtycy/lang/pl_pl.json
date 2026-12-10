@@ -273,6 +273,8 @@
   "advancements.informejtycy.recycle_a_bottle.description": "Pobierz swoją pierwszą kaucję!",
   "advancements.informejtycy.get_megamiks_music_disc.title": "Kaucjomaniak",
   "advancements.informejtycy.get_megamiks_music_disc.description": "Przetwórz o wiele za dużo butelek kaucyjnych",
+  "advancements.informejtycy.use_testament_on_zmysio.title": "Wiśnia kiedy zakład",
+  "advancements.informejtycy.use_testament_on_zmysio.description": "Ztestamentuj zmysia aby otrzymać nagrodę",
 
   "tag.block.informejtycy.istanbul_logs": "istanbul_logs",
   "tag.block.informejtycy.zarzyk_logs": "zarzyk_logs",
