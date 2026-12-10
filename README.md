@@ -27,7 +27,7 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 - [x] Naprawienie błędów w kodzie zmysia
 - [x] Ograniczenie dropów dark glowstone'a do 4
 - [x] Skalowanie loga w menu opcji
-- [ ] Rebalance na bronie: mace i spear
+- [x] Rebalance na bronie: mace i spear
 - [ ] Różne inne bugi
 
 ## Buildowanie (tutorial dla debili)

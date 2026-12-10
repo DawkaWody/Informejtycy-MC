@@ -12,7 +12,9 @@
     "MixinArmorCap",
     "MixinArmorProtection",
     "MixinStructureTemplateLeash",
-    "LivingEntityAccessor"
+    "LivingEntityAccessor",
+    "MixinMaceSmashCap",
+    "MixinLungeCooldown"
   ],
   "injectors": {
     "defaultRequire": 1
