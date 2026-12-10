@@ -5,7 +5,7 @@
     {
       "weight": 1,
       "element": {
-        "location": "informejtycy:zmysio_altar/zmysio_altar",
+        "location": "informejtycy:zmysio_altar",
         "processors": "minecraft:empty",
         "projection": "rigid",
         "element_type": "minecraft:single_pool_element"

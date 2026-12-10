@@ -1,0 +1,31 @@
+{
+  "structures": [
+    {
+      "structure": "informejtycy:sebil",
+      "weight": 3
+    },
+    {
+      "structure": "informejtycy:column_ruins",
+      "weight": 3
+    },
+    {
+      "structure": "informejtycy:caravan_wreck",
+      "weight": 3
+    },
+    {
+      "structure": "informejtycy:mezarlik",
+      "weight": 2
+    },
+    {
+      "structure": "informejtycy:oasis",
+      "weight": 2
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "linear",
+    "separation": 4,
+    "spacing": 10,
+    "salt": 583920147
+  }
+}
