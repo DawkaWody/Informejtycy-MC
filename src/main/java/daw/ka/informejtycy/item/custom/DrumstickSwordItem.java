@@ -18,7 +18,6 @@ public class DrumstickSwordItem extends AlwaysGlintItem {
 
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        stack.hurtAndBreak(1, attacker, attacker.getUsedItemHand());
         if (attacker.level() instanceof ServerLevel world && attacker instanceof Player player) {
             float armor = target.getArmorValue();
             float toughness = (float) target.getAttributeValue(Attributes.ARMOR_TOUGHNESS);

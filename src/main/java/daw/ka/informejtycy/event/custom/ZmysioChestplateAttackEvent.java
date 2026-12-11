@@ -11,6 +11,7 @@ public class ZmysioChestplateAttackEvent {
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (world.isClientSide() || player.isSpectator()) return InteractionResult.PASS;
             if (!(entity instanceof LivingEntity target) || !target.isAlive()) return InteractionResult.PASS;
+            if (player.getAttackStrengthScale(0.5f) < 0.9f) return InteractionResult.PASS;
 
             if (player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof ZmysioChestplateItem)
                 ZmysioChestplateItem.tryShootMilk(player, target);

@@ -42,7 +42,7 @@ public class ShriekTalismanItem extends Item {
 		}
 		world.playSound(null, user.getX(), user.getY(), user.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, user.getSoundSource(), 0.8F, 1.0F);
 
-		return super.use(world, user, hand);
+		return InteractionResult.SUCCESS;
 	}
 
 	@Override

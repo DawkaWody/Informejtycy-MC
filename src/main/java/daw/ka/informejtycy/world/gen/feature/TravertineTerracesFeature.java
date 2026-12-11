@@ -15,10 +15,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import org.jspecify.annotations.NonNull;
 
-/**
- * White travertine terraces like the ones at Pamukkale: a mound of stepped calcite basins, each one holding a shallow
- * pool of water and spilling into the one below.
- */
 public record TravertineTerracesFeature(int minLevels, int maxLevels) implements Feature {
 	public static final MapCodec<TravertineTerracesFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.intRange(1, 8).fieldOf("min_levels").forGetter(TravertineTerracesFeature::minLevels),
@@ -49,7 +45,6 @@ public record TravertineTerracesFeature(int minLevels, int maxLevels) implements
 		for (int i = 0; i < levels; i++) {
 			int surfaceY = groundY + 1 + i * STEP_HEIGHT;
 			buildBasin(level, centerX, centerZ, radius, surfaceY, i == levels - 1);
-			// Each basin sits higher, smaller and further back, so the lower ones show as crescents
 			centerX += stepX * radius * 0.55;
 			centerZ += stepZ * radius * 0.55;
 			radius = Math.max(2.5, radius - 1.0 - random.nextDouble() * 0.6);
@@ -57,7 +52,6 @@ public record TravertineTerracesFeature(int minLevels, int maxLevels) implements
 		return true;
 	}
 
-	/** A calcite basin whose rim is at {@code surfaceY}, with water inside it at the same level. */
 	private static void buildBasin(WorldGenLevel level, double centerX, double centerZ, double radius, int surfaceY, boolean spring) {
 		int reach = Mth.ceil(radius) + 1;
 		int minX = Mth.floor(centerX) - reach;
@@ -69,7 +63,6 @@ public record TravertineTerracesFeature(int minLevels, int maxLevels) implements
 				boolean interior = inside(x + 1, z, centerX, centerZ, radius) && inside(x - 1, z, centerX, centerZ, radius)
 						&& inside(x, z + 1, centerX, centerZ, radius) && inside(x, z - 1, centerX, centerZ, radius);
 
-				// Solid travertine from the ground up to the basin floor
 				int ground = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
 				for (int y = Math.min(ground, surfaceY - 1) - 2; y < surfaceY; y++) {
 					pos.set(x, y, z);
@@ -79,7 +72,6 @@ public record TravertineTerracesFeature(int minLevels, int maxLevels) implements
 				level.setBlock(pos, interior ? WATER : RIM, Block.UPDATE_CLIENTS);
 				if (interior && spring && (x + z) % 3 == 0) level.setBlock(pos.below(), Blocks.MAGMA_BLOCK.defaultBlockState(), Block.UPDATE_CLIENTS);
 
-				// Clear whatever grew or stood above the basin
 				for (int y = surfaceY + 1; y <= Math.max(ground, surfaceY) + 2; y++) {
 					pos.set(x, y, z);
 					if (!level.getBlockState(pos).isAir()) level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);

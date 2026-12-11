@@ -15,7 +15,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import org.jspecify.annotations.NonNull;
 
-/** Gives the top layers of facing sand (regina sand) in a chunk random facings, so dunes don't look tiled. */
 public record RandomSandFacingFeature(int depth) implements Feature {
 	public static final MapCodec<RandomSandFacingFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.intRange(1, 16).fieldOf("depth").forGetter(RandomSandFacingFeature::depth)

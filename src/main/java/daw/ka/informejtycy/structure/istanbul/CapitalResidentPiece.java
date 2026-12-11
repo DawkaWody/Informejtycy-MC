@@ -19,7 +19,6 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import org.jspecify.annotations.NonNull;
 
-/** Spawns one desert villager or iron golem of the capital. */
 public class CapitalResidentPiece extends StructurePiece {
 	private final boolean golem;
 

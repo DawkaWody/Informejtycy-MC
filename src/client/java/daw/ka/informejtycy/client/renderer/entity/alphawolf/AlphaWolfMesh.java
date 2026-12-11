@@ -21,16 +21,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Builds a vanilla ModelPart tree from a generated .bin mesh.
- * Vanilla's CubeListBuilder only supports box UV, but these models give every face its own
- * texture rectangle, so the polygons of each cube are replaced with per-face UVs.
- */
 public final class AlphaWolfMesh {
 	private static final int MAGIC = 0x41574D31;
 	private static final String PATH = "/assets/informejtycy/models/entity/alpha_wolf/";
 
-	// file order: north, south, east, west, up, down (Blockbench names; east is -X in model space)
 	private static final Vector3f[] NORMALS = {
 		new Vector3f(0, 0, -1), new Vector3f(0, 0, 1), new Vector3f(-1, 0, 0),
 		new Vector3f(1, 0, 0), new Vector3f(0, -1, 0), new Vector3f(0, 1, 0)
@@ -43,7 +37,6 @@ public final class AlphaWolfMesh {
 
 	private AlphaWolfMesh() {}
 
-	/** @param name file name without extension, for example "standing" */
 	public static ModelPart load(String name) {
 		try (InputStream raw = AlphaWolfMesh.class.getResourceAsStream(PATH + name + ".bin")) {
 			if (raw == null) throw new IllegalStateException("Missing alpha wolf mesh: " + name);
@@ -53,7 +46,6 @@ public final class AlphaWolfMesh {
 		}
 	}
 
-	/** Loads a mesh moved sideways, to centre a lopsided pose on the hitbox. Offsets are in model units. */
 	public static ModelPart load(String name, float offsetX, float offsetZ) {
 		ModelPart top = load(name);
 		ModelPart root = top.getChild("wolf_root");
@@ -82,7 +74,6 @@ public final class AlphaWolfMesh {
 			children.computeIfAbsent(parent, key -> new ArrayList<>()).add(name);
 		}
 
-		// an empty top part, so that "root" is an ordinary named bone for the animations
 		Map<String, ModelPart> top = new HashMap<>();
 		for (String name : children.getOrDefault("", List.of())) top.put(name, build(name, bones, children));
 		return new ModelPart(List.of(), top);
@@ -112,7 +103,6 @@ public final class AlphaWolfMesh {
 			visible.add(DIRECTIONS[dir[f]]);
 		}
 
-		// the constructor sizes the polygon array; its box UV polygons are then overwritten
 		ModelPart.Cube cube = new FaceUvCube(x0, y0, z0, x1, y1, z1, visible);
 		for (int f = 0; f < faceCount; f++) {
 			cube.polygons[f] = polygon(dir[f], uv[f], x0, y0, z0, x1, y1, z1, texWidth, texHeight);
@@ -122,7 +112,6 @@ public final class AlphaWolfMesh {
 
 	private static ModelPart.Polygon polygon(int dir, int[] uv, float x0, float y0, float z0, float x1, float y1, float z1,
 											 float texWidth, float texHeight) {
-		// corners in texture order: (u0,v0) (u1,v0) (u1,v1) (u0,v1)
 		float[][] p = switch (dir) {
 			case 0 -> new float[][]{{x0, y0, z0}, {x1, y0, z0}, {x1, y1, z0}, {x0, y1, z0}};
 			case 1 -> new float[][]{{x1, y0, z1}, {x0, y0, z1}, {x0, y1, z1}, {x1, y1, z1}};
@@ -136,16 +125,12 @@ public final class AlphaWolfMesh {
 
 		ModelPart.Vertex[] vertices = new ModelPart.Vertex[4];
 		for (int i = 0; i < 4; i++) {
-			int c = 3 - i; // vanilla winding: reversed relative to the texture order above
+			int c = 3 - i;
 			vertices[i] = new ModelPart.Vertex(p[c][0], p[c][1], p[c][2], t[c][0], t[c][1]);
 		}
 		return new ModelPart.Polygon(vertices, NORMALS[dir]);
 	}
 
-	/**
-	 * Sodium replaces Cube.compile with its own copy of the cube, built from the box UV
-	 * constructor arguments, so the replaced polygons would be ignored. Overriding compile keeps them.
-	 */
 	private static final class FaceUvCube extends ModelPart.Cube {
 		private FaceUvCube(float x0, float y0, float z0, float x1, float y1, float z1, Set<Direction> visible) {
 			super(0, 0, x0, y0, z0, x1 - x0, y1 - y0, z1 - z0, 0, 0, 0, false, 1, 1, visible);

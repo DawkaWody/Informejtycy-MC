@@ -1,5 +1,6 @@
 package daw.ka.informejtycy.entity.custom.boss.alphawolf;
 
+import net.minecraft.world.level.entity.EntityTypeTest;
 import daw.ka.informejtycy.entity.custom.boss.alphawolf.goal.ChaseTargetGoal;
 import daw.ka.informejtycy.entity.custom.boss.alphawolf.goal.GrabThrowGoal;
 import daw.ka.informejtycy.entity.custom.boss.alphawolf.goal.GroundPunchGoal;
@@ -114,6 +115,7 @@ public class AlphaWolfEntity extends Monster {
 	private DamageSource killer;
 	private UUID killerId;
 	private boolean carryingStolenItem;
+	private boolean rewarded;
 	private int nextVoiceTick;
 
 	public AlphaWolfEntity(EntityType<? extends Monster> entityType, Level level) {
@@ -169,6 +171,7 @@ public class AlphaWolfEntity extends Monster {
 		super.addAdditionalSaveData(output);
 		output.putInt("Phase", entityData.get(PHASE));
 		output.putBoolean("Shielded", isShielded());
+		output.putBoolean("Rewarded", rewarded);
 		if (!getStolenItem().isEmpty()) output.store("StolenItem", ItemStack.CODEC, getStolenItem());
 		if (getPhase() == AlphaWolfPhase.DEAD && getKillerId() != null) {
 			output.putString("KillerId", getKillerId().toString());
@@ -181,6 +184,7 @@ public class AlphaWolfEntity extends Monster {
 		super.readAdditionalSaveData(input);
 		setPhase(AlphaWolfPhase.values()[input.getIntOr("Phase", 0)]);
 		setShielded(input.getBooleanOr("Shielded", false));
+		rewarded = input.getBooleanOr("Rewarded", false);
 		entityData.set(STOLEN_ITEM, input.read("StolenItem", ItemStack.CODEC).orElse(ItemStack.EMPTY));
 		if (hasCustomName()) {
 			bossBar.setName(getDisplayName());
@@ -340,7 +344,8 @@ public class AlphaWolfEntity extends Monster {
 		bossBar.removeAllPlayers();
 		damageBoard.hideAll(level);
 		setShielded(false);
-		minions().forEach(minion -> minion.kill(level));
+		level.getEntities(EntityTypeTest.forClass(AlphaWolfMinionEntity.class), minion -> minion.isAlive() && minion.isLedBy(this))
+				.forEach(minion -> minion.kill(level));
 		setPhase(AlphaWolfPhase.DEAD);
 		stopVoice(level);
 		playSound(CustomSounds.WOLF_DIE, 3.0f, 1.0f);
@@ -354,8 +359,12 @@ public class AlphaWolfEntity extends Monster {
 	}
 
 	private void die(ServerLevel level) {
-		rewardTopDamager(level);
+		if (!rewarded) {
+			rewarded = true;
+			rewardTopDamager(level);
+		}
 		super.hurtServer(level, killer != null ? killer : loadedKiller(level), getMaxHealth());
+		if (isAlive()) super.hurtServer(level, level.damageSources().genericKill(), Float.MAX_VALUE);
 	}
 
 	private void rewardTopDamager(ServerLevel level) {

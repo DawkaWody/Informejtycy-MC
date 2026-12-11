@@ -14,6 +14,7 @@ import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -117,7 +118,6 @@ public class TheoryForgeBlockEntity extends BlockEntity implements ExtendedMenuP
 		if (hasLavaBucket()) {
 			addFuel();
 		}
-		// Update block state based on fuel available.
 		if (!world.isClientSide()) {
 			if (state.getValue(TheoryForgeBlock.LIT) != hasFuel) {
 				world.setBlock(pos, state.setValue(TheoryForgeBlock.LIT, hasFuel), 3);
@@ -210,9 +210,16 @@ public class TheoryForgeBlockEntity extends BlockEntity implements ExtendedMenuP
 	public boolean canPlaceItem(int slot, ItemStack stack) {
 		return switch (slot) {
 			case FUEL_SLOT -> stack.getItem() == Items.LAVA_BUCKET;
-			case INPUT_SLOT_1, INPUT_SLOT_2 -> stack.getItem() != Items.LAVA_BUCKET;
+			case INPUT_SLOT_1, INPUT_SLOT_2 -> stack.getItem() != Items.LAVA_BUCKET && isRecipeInput(slot, stack);
 			default -> false;
 		};
+	}
+
+	private boolean isRecipeInput(int slot, ItemStack stack) {
+		if (!(level instanceof ServerLevel serverLevel)) return true;
+		return serverLevel.recipeAccess().getRecipes().stream()
+				.anyMatch(holder -> holder.value() instanceof TheoryForgeRecipe recipe
+						&& (slot == INPUT_SLOT_1 ? recipe.input1() : recipe.input2()).test(stack));
 	}
 
 	@Override
@@ -281,5 +288,10 @@ public class TheoryForgeBlockEntity extends BlockEntity implements ExtendedMenuP
 	@Override
 	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
 		return saveWithoutMetadata(registries);
+	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (level != null) Containers.dropContents(level, pos, this);
 	}
 }

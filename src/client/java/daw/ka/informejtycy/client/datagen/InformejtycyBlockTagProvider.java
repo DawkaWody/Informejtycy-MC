@@ -41,7 +41,9 @@ public class InformejtycyBlockTagProvider extends FabricTagsProvider.BlockTagsPr
                 .add(key(CustomBlocks.TRALALERO_TRALALA));
 		tag(BlockTags.MINEABLE_WITH_SHOVEL)
 				.add(key(CustomBlocks.REGINA_SAND))
-				.add(key(CustomBlocks.RED_REGINA_SAND));
+				.add(key(CustomBlocks.RED_REGINA_SAND))
+				.add(key(CustomBlocks.GLINIANKA_BLOCK))
+				.add(key(CustomBlocks.BIDON_CONCRETE_POWDER));
 
 		tag(BlockTags.SAND)
 				.add(key(CustomBlocks.REGINA_SAND))

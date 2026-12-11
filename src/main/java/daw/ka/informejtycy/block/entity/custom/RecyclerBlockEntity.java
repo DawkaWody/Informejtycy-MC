@@ -15,6 +15,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -65,6 +66,7 @@ public class RecyclerBlockEntity extends BlockEntity implements ExtendedMenuProv
     private int progress;
     private int maxProgress = 100;
     private @Nullable UUID lastOperator;
+    private int operatorBottles;
 
     public RecyclerBlockEntity(BlockPos pos, BlockState state) {
         super(CustomBlockEntities.RECYCLER_BLOCK_ENTITY_TYPE, pos, state);
@@ -122,12 +124,21 @@ public class RecyclerBlockEntity extends BlockEntity implements ExtendedMenuProv
         level.addFreshEntity(new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.5, worldPosition.getZ() + 0.5,
                 new ItemStack(outputItem, 1)));
 
-        increaseRecycleScore();
-        grantRecycleAdvancement();
+        if (lastOperator != null && operatorBottles > 0) {
+            increaseRecycleScore();
+            grantRecycleAdvancement();
+            if (--operatorBottles <= 0) lastOperator = null;
+        }
+        setChanged();
     }
 
-    public void setLastOperator(@Nullable UUID lastOperator) {
-        this.lastOperator = lastOperator;
+    public void addOperatorBottles(UUID player, int bottles) {
+        if (bottles <= 0) return;
+        if (!player.equals(lastOperator)) {
+            lastOperator = player;
+            operatorBottles = 0;
+        }
+        operatorBottles = Math.min(operatorBottles + bottles, inventory.get(INPUT_SLOT).getCount());
         setChanged();
     }
 
@@ -204,6 +215,7 @@ public class RecyclerBlockEntity extends BlockEntity implements ExtendedMenuProv
         view.putInt("recycler.max_progress", maxProgress);
         if (lastOperator != null) {
             view.putString("recycler.last_operator", lastOperator.toString());
+            view.putInt("recycler.operator_bottles", operatorBottles);
         }
     }
 
@@ -219,6 +231,7 @@ public class RecyclerBlockEntity extends BlockEntity implements ExtendedMenuProv
                 lastOperator = null;
             }
         }, () -> lastOperator = null);
+        operatorBottles = lastOperator == null ? 0 : view.getIntOr("recycler.operator_bottles", 0);
         super.loadAdditional(view);
     }
 
@@ -230,5 +243,10 @@ public class RecyclerBlockEntity extends BlockEntity implements ExtendedMenuProv
     @Override
     public @NonNull CompoundTag getUpdateTag(HolderLookup.@NonNull Provider registries) {
         return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+        if (level != null) Containers.dropContents(level, pos, this);
     }
 }

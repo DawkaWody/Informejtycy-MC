@@ -167,6 +167,7 @@ public class CustomItems {
 		RARE_RECYCLABLE_BOTTLE = InformejtycyRegistry.registerItem("rare_recyclable_bottle", RARE_RECYCLABLE_BOTTLE_SETTINGS, CreativeModeTabs.INGREDIENTS);
 		ALPHA_WOLF_MASK = InformejtycyRegistry.registerItem("alpha_wolf_mask", ALPHA_WOLF_MASK_SETTINGS, CreativeModeTabs.COMBAT);
 		NEW_TESTAMENT = InformejtycyRegistry.registerCustomItem("new_testament", NEW_TESTAMENT_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES, NewTestamentItem.class);
+		NewTestamentItem.registerDispenserBehavior(NEW_TESTAMENT);
         // Music discs
 		RIDE_THE_LIGHTNING_MUSIC_DISC = InformejtycyRegistry.registerItem("music_disc_ride_the_lightning", RIDE_THE_LIGHTNING_MUSIC_DISC_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES);
 		HOLY_WARS_MUSIC_DISC = InformejtycyRegistry.registerItem("music_disc_holy_wars", HOLY_WARS_MUSIC_DISC_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES);

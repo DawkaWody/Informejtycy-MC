@@ -780,7 +780,6 @@ public class CustomBlocks {
 		BlockTransformerHelper.registerStripping(ZARZYK_WOOD, STRIPPED_ZARZYK_WOOD);
 	}
 
-	/** Wall signs drop and are named like their standing variant (same as vanilla's Blocks.wallVariant). */
 	private static BlockBehaviour.Properties wallVariant(Block standing, BlockBehaviour.Properties settings) {
 		return settings
 				.overrideLootTable(standing.getLootTable())

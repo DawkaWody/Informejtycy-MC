@@ -9,9 +9,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import org.jspecify.annotations.NonNull;
 
-/**
- * Renders the item the wolf snatched from a player in its right hand until it is put into an item frame.
- */
 public class AlphaWolfStolenItemLayer extends RenderLayer<AlphaWolfRenderState, AlphaWolfModel> {
 	private static final String[] ARM = {"wolf_root", "pelvis", "chest", "arm_upper_r", "arm_lower_r"};
 	private static final float HAND_X = -0.2f / 16f;

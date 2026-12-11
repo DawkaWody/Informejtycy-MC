@@ -21,11 +21,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * The central village of Istanbul: the exit portal at (0, 0), the Blue Mosque north of it and rings of buildings
- * around both, all facing the centre. The layout is computed the same way by every start of the capital, and each
- * start only builds the pieces assigned to it, because a piece may not reach further than 8 chunks from its start.
- */
 public final class IstanbulCapitalLayout {
 	public static final List<ChunkPos> ANCHORS = List.of(
 			new ChunkPos(0, 0), new ChunkPos(0, -7),
@@ -35,8 +30,6 @@ public final class IstanbulCapitalLayout {
 	public static final Identifier EXIT_PORTAL = InformejtycyRegistry.id("exit_portal");
 	public static final Identifier BLUE_MOSQUE = InformejtycyRegistry.id("blue_mosque");
 
-	// Reserved areas, so dropping the portal and mosque templates in later doesn't move anything else.
-	// The mosque area is 176 x 160; if the finished build is bigger, enlarge MOSQUE_AREA.
 	public static final BoundingBox PORTAL_AREA = new BoundingBox(-20, 0, -20, 19, 0, 19);
 	public static final BoundingBox MOSQUE_AREA = new BoundingBox(-88, 0, -194, 87, 0, -35);
 	public static final BoundingBox FRONT_COURT = new BoundingBox(-32, 0, -34, 31, 0, 0);
@@ -96,10 +89,6 @@ public final class IstanbulCapitalLayout {
 			desertHouse("desert_temple_1", Direction.WEST, 0, 1),
 			desertHouse("desert_temple_2", Direction.WEST, 1, 1));
 
-	/**
-	 * A building in the capital. {@code entranceY} is the template layer at ground level + 1 (the layer of the
-	 * jigsaw a village street would attach to), so the template is lowered or raised to stand on the ground.
-	 */
 	public record Building(Identifier template, BlockPos origin, Rotation rotation, BoundingBox box, Direction facing, Kind kind) {
 	}
 
@@ -162,7 +151,6 @@ public final class IstanbulCapitalLayout {
 		return layout;
 	}
 
-	/** Index into {@link #ANCHORS} of the first start that can reach every chunk of the box, or -1. */
 	public static int anchorFor(BoundingBox box) {
 		int minChunkX = SectionPos.blockToSectionCoord(box.minX());
 		int maxChunkX = SectionPos.blockToSectionCoord(box.maxX());
@@ -226,7 +214,6 @@ public final class IstanbulCapitalLayout {
 			}
 		}
 
-		// Fill what's left between the houses, so the rows don't look combed
 		for (int i = 0; i < INFILL_ATTEMPTS; i++) {
 			Building building = tryHouse(templates, random, random.nextInt(RING_ROADS.length + 1), random.nextDouble() * Math.PI * 2.0);
 			if (building != null) buildings.add(building);
@@ -240,10 +227,6 @@ public final class IstanbulCapitalLayout {
 				.orElse(null);
 	}
 
-	/**
-	 * Puts a house somewhere between the roads in front of and behind its row. It faces the closer of the two, and
-	 * now and then the side, as long as it doesn't block anything.
-	 */
 	private Building fitHouse(House house, StructureTemplate template, double angle, int row, RandomSource random) {
 		double front = rowFront(row);
 		double back = rowBack(row);
@@ -327,7 +310,6 @@ public final class IstanbulCapitalLayout {
 		}
 	}
 
-	/** A spot two blocks in front of the building's front wall, shifted sideways by {@code side}. */
 	private BlockPos inFrontOf(Building building, int side) {
 		BoundingBox box = building.box();
 		Direction facing = building.facing();
@@ -389,7 +371,6 @@ public final class IstanbulCapitalLayout {
 		return false;
 	}
 
-	/** Whether the block column lies on one of the radial avenues (widened by {@code margin}). */
 	public static boolean isOnAvenue(double x, double z, double margin) {
 		double distance = Math.sqrt(x * x + z * z);
 		if (distance < PLAZA_RADIUS - 2 || distance > RING_ROADS[RING_ROADS.length - 1] + RING_ROAD_HALF_WIDTH) return false;

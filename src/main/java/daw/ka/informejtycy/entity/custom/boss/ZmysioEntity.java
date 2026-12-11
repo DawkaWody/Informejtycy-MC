@@ -124,7 +124,6 @@ public class ZmysioEntity extends Monster implements RangedAttackMob {
         this.goalSelector.addGoal(1, new OcelotAttackGoal(this));
         this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0, ATTACK_INTERVAL_SECONDS, MILK_ATTACK_RANGE));
         this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, LivingEntity.class, 8.0F));
-        this.goalSelector.addGoal(0, new NearestAttackableTargetGoal<>(this, Player.class, 0, false, false, CAN_ATTACK_PREDICTATE));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, 0, false, false, CAN_ATTACK_PREDICTATE));
     }
@@ -310,16 +309,22 @@ public class ZmysioEntity extends Monster implements RangedAttackMob {
         }
         if (this.currentPhase > 0 && source.is(DamageTypes.ARROW))
             return false;
-        if (this.getHealth() <= this.getMaxHealth() / 2) {
+        boolean hurt = super.hurtServer(world, source, amount);
+        if (hurt && !this.killed && this.getHealth() <= this.getMaxHealth() / 2) {
             this.currentPhase = 1;
             this.setArmored();
         }
-        if (this.getHealth() - amount <= 0 && !killed) {
+        return hurt;
+    }
+
+    @Override
+    protected void actuallyHurt(ServerLevel world, DamageSource source, float amount) {
+        super.actuallyHurt(world, source, amount);
+        if (!this.killed && this.getHealth() <= 0) {
+            this.setHealth(1.0F);
             this.killer = source;
             this.initiateDeath();
-            return false;
         }
-        return super.hurtServer(world, source, amount);
     }
 
     @Override
@@ -377,11 +382,13 @@ public class ZmysioEntity extends Monster implements RangedAttackMob {
         this.level().broadcastEntityEvent(this, STATUS_DEATH);
         this.deathAnimationTimer = deathAnimationDuration;
         this.killed = true;
+        this.projectileScheduler.clear();
     }
 
     private void die(ServerLevel world) {
         if (this.stinkCloud != null) this.stinkCloud.discard();
         super.hurtServer(world, this.killer != null ? this.killer : loadedKiller(world), this.getMaxHealth());
+        if (this.isAlive()) super.hurtServer(world, world.damageSources().genericKill(), Float.MAX_VALUE);
     }
 
     private DamageSource loadedKiller(ServerLevel world) {
@@ -611,6 +618,10 @@ public class ZmysioEntity extends Monster implements RangedAttackMob {
 
         public void schedule(MilkProjectileEntity projectile, long delayTicks) {
             scheduledProjectiles.put(currentTick + delayTicks, projectile);
+        }
+
+        public void clear() {
+            scheduledProjectiles.clear();
         }
 
         public void tick() {

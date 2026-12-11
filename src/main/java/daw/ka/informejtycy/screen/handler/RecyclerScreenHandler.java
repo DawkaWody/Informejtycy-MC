@@ -88,11 +88,16 @@ public class RecyclerScreenHandler extends AbstractContainerMenu {
 
     @Override
     public void clicked(int slotIndex, int button, ContainerInput actionType, Player player) {
+        ItemStack inputBefore = this.blockEntity.getItem(0);
+        int bottlesBefore = inputBefore.is(CustomItems.RECYCLABLE_BOTTLE) ? inputBefore.getCount() : 0;
+
         super.clicked(slotIndex, button, actionType, player);
 
-        ItemStack recyclerInput = this.blockEntity.getItem(0);
-        if (recyclerInput.is(CustomItems.RECYCLABLE_BOTTLE)) {
-            this.blockEntity.setLastOperator(player.getUUID());
+        if (player.level().isClientSide()) return;
+        ItemStack inputAfter = this.blockEntity.getItem(0);
+        int bottlesAfter = inputAfter.is(CustomItems.RECYCLABLE_BOTTLE) ? inputAfter.getCount() : 0;
+        if (bottlesAfter > bottlesBefore) {
+            this.blockEntity.addOperatorBottles(player.getUUID(), bottlesAfter - bottlesBefore);
         }
     }
 

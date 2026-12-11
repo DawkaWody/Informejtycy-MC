@@ -18,6 +18,7 @@ import net.minecraft.world.entity.decoration.painting.PaintingVariant;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -206,7 +207,10 @@ public class BrainrotTableBlockEntity extends BlockEntity implements ExtendedMen
 
 	@Override
 	public boolean canPlaceItem(int slot, ItemStack stack) {
-		return slot == INPUT_SLOT;
+		if (slot != INPUT_SLOT) return false;
+		if (!(level instanceof ServerLevel serverLevel)) return true;
+		return serverLevel.recipeAccess().getRecipes().stream()
+				.anyMatch(holder -> holder.value() instanceof BrainrotTableRecipe recipe && recipe.input().test(stack));
 	}
 
 	@Override
@@ -264,5 +268,10 @@ public class BrainrotTableBlockEntity extends BlockEntity implements ExtendedMen
 	@Override
 	public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
 		return saveWithoutMetadata(registries);
+	}
+
+	@Override
+	public void preRemoveSideEffects(BlockPos pos, BlockState state) {
+		if (level != null) Containers.dropContents(level, pos, this);
 	}
 }

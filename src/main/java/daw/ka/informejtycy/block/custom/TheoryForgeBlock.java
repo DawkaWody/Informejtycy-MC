@@ -46,14 +46,7 @@ public class TheoryForgeBlock extends BaseEntityBlock implements EntityBlock {
 
 	@Override
 	protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel world, BlockPos pos, boolean moved) {
-		if (state.getBlock() != world.getBlockState(pos).getBlock()) {
-			BlockEntity blockEntity = world.getBlockEntity(pos);
-			if (blockEntity instanceof TheoryForgeBlockEntity) {
-				Containers.dropContents(world, pos, (Container) blockEntity);
-				world.updateNeighbourForOutputSignal(pos, this);
-			}
-			super.affectNeighborsAfterRemoval(state, world, pos, moved);
-		}
+		Containers.updateNeighboursAfterDestroy(state, world, pos);
 	}
 
 	@Override

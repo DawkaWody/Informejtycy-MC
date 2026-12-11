@@ -36,7 +36,6 @@ public class ZmysioChestplateModel extends HumanoidModel<HumanoidRenderState> {
 
         PartDefinition body = geometry.addOrReplaceChild("body", CubeListBuilder.create().texOffs(SKIN_U, SKIN_V).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F, ARMOR), PartPose.ZERO);
 
-        // Broader upper chest sticking out past the torso
         body.addOrReplaceChild("klata", CubeListBuilder.create().texOffs(SKIN_U, SKIN_V).addBox(-4.0F, 0.0F, -2.0F, 8.0F, 4.0F, 4.0F, new CubeDeformation(1.5F, 1.0F, 1.5F)), PartPose.ZERO);
 
         body.addOrReplaceChild("cycR", CubeListBuilder.create().texOffs(SKIN_U, SKIN_V).addBox(-5.0F, 0.25F, -4.75F, 4.75F, 4.5F, 1.5F, new CubeDeformation(0.0F)), PartPose.ZERO);

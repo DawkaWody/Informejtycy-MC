@@ -26,6 +26,7 @@ import daw.ka.informejtycy.item.component.custom.VapeContents;
 import daw.ka.informejtycy.particle.CustomParticles;
 import daw.ka.informejtycy.screen.InformejtycyScreenHandlers;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
@@ -219,5 +220,6 @@ public class InformejtycyClient implements ClientModInitializer {
 		}, "Informejtycy-DiscordRP");
 		discordThread.setDaemon(true);
 		discordThread.start();
+		ClientLifecycleEvents.CLIENT_STOPPING.register(_ -> discordThread.interrupt());
 	}
 }

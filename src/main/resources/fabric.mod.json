@@ -34,10 +34,9 @@
     }
   ],
   "depends": {
-    "fabric-api": "*",
-    "minecraft": "${minecraft_version}"
-  },
-  "recommends": {
-    "fabricloader": ">=${loader_version}"
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": ">=0.165.0",
+    "minecraft": "${minecraft_version}",
+    "java": ">=25"
   }
 }

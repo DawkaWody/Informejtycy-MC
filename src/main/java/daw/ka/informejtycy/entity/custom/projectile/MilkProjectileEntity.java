@@ -70,6 +70,7 @@ public class MilkProjectileEntity extends Projectile {
                 EnchantmentHelper.doPostAttackEffects(serverWorld, livingEntity, damageSource);
             }
         }
+        if (!this.level().isClientSide()) this.discard();
     }
 
     public void setIgnoresInvulnerability(boolean ignoresInvulnerability) {

@@ -24,9 +24,7 @@ import org.jspecify.annotations.NonNull;
 
 public class CigaretteItem extends Item {
     private static final int USE_DURATION = 32;
-    // The last ticks of the drag are the exhale, so the smoke cloud is still on screen when the player is pulled away
     private static final int EXHALE_START = 25;
-    // The nausea kicks in first and the player is pulled into Istanbul once the world is already spinning
     private static final int TELEPORT_DELAY = 60;
     private static final int NAUSEA_DURATION = 220;
 
@@ -36,7 +34,6 @@ public class CigaretteItem extends Item {
 
     @Override
     public @NonNull InteractionResult use(@NonNull Level world, Player user, @NonNull InteractionHand hand) {
-        // Already hallucinating, smoking another one does nothing
         if (world.dimension() == IstanbulDimension.LEVEL) return InteractionResult.FAIL;
         if (world instanceof ServerLevel serverWorld && IstanbulDimension.isDisabled(serverWorld)) {
             if (user instanceof ServerPlayer player) sendDisabledMessage(player);
@@ -57,7 +54,6 @@ public class CigaretteItem extends Item {
         Vec3 tip = cigaretteTip(user);
 
         if (elapsed < EXHALE_START) {
-            // The ember glows and smoulders while the player takes a drag
             serverWorld.sendParticles(ParticleTypes.SMOKE, tip.x, tip.y, tip.z, 2, 0.02, 0.02, 0.02, 0.01);
             if (elapsed % 3 == 0) serverWorld.sendParticles(ParticleTypes.WHITE_SMOKE, tip.x, tip.y + 0.05, tip.z, 1, 0.02, 0.03, 0.02, 0.01);
             if (random.nextInt(4) == 0) serverWorld.sendParticles(ParticleTypes.SMALL_FLAME, tip.x, tip.y, tip.z, 1, 0.01, 0.01, 0.01, 0.0);
@@ -67,7 +63,6 @@ public class CigaretteItem extends Item {
         }
 
         if (elapsed == EXHALE_START) playSound(world, user, CustomSounds.CIGARETTE_EXHALE);
-        // A cloud blown out of the mouth, drifting forward into the player's view
         Vec3 look = user.getLookAngle();
         Vec3 mouth = user.getEyePosition().add(look.scale(0.3)).add(0.0, -0.15, 0.0);
         for (int i = 0; i < 4; i++) {
@@ -81,7 +76,6 @@ public class CigaretteItem extends Item {
     @Override
     public @NonNull ItemStack finishUsingItem(@NonNull ItemStack stack, @NonNull Level world, @NonNull LivingEntity user) {
         if (world instanceof ServerLevel serverWorld && user instanceof ServerPlayer player) {
-            // The rule may have been switched on while the player was smoking
             if (IstanbulDimension.isDisabled(serverWorld)) {
                 sendDisabledMessage(player);
                 return stack;
@@ -107,7 +101,6 @@ public class CigaretteItem extends Item {
         return ItemUseAnimation.TOOT_HORN;
     }
 
-    /** Roughly where the lit end sits while the cigarette is held up to the mouth, on the side of the hand holding it. */
     private static Vec3 cigaretteTip(LivingEntity user) {
         HumanoidArm arm = user.getUsedItemHand() == InteractionHand.MAIN_HAND ? user.getMainArm() : user.getMainArm().getOpposite();
         Vec3 look = user.getLookAngle();

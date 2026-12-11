@@ -24,10 +24,6 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
-/**
- * Digs its own pond on fairly level ground and stands a building in the middle of it, sunk {@code sink} layers below
- * the water, so the building never depends on the terrain happening to have a lake.
- */
 public class PondStructure extends Structure {
 	public static final MapCodec<PondStructure> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			settingsCodec(instance),
@@ -61,7 +57,6 @@ public class PondStructure extends Structure {
 		int centerX = chunkPos.getMiddleBlockX();
 		int centerZ = chunkPos.getMiddleBlockZ();
 
-		// The water sits one block below the lowest point of the bank, so it can never spill out
 		int lowest = Integer.MAX_VALUE;
 		int highest = Integer.MIN_VALUE;
 		for (int i = 0; i < RIM_SAMPLES; i++) {

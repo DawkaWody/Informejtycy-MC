@@ -18,6 +18,10 @@
     "spread_type": "linear",
     "separation": 8,
     "spacing": 28,
-    "salt": 718293645
+    "salt": 718293645,
+    "exclusion_zone": {
+      "other_set": "informejtycy:istanbul_capital",
+      "chunk_count": 16
+    }
   }
 }

@@ -6,7 +6,6 @@ import net.minecraft.world.level.chunk.ChunkGeneratorStructureState;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import org.jspecify.annotations.NonNull;
 
-/** Places the capital's starts on the chunks listed in {@link IstanbulCapitalLayout#ANCHORS}. */
 public class IstanbulCapitalPlacement implements StructurePlacement {
 	public static final IstanbulCapitalPlacement INSTANCE = new IstanbulCapitalPlacement();
 	public static final MapCodec<IstanbulCapitalPlacement> CODEC = MapCodec.unit(INSTANCE);

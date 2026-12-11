@@ -16,10 +16,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import org.jspecify.annotations.NonNull;
 
-/**
- * A small group of Cappadocian fairy chimneys: pale tuff cones with a dark basalt cap, some with a carved-out
- * dwelling in their side.
- */
 public record FairyChimneyFeature(int minHeight, int maxHeight, int maxCount) implements Feature {
 	public static final MapCodec<FairyChimneyFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.intRange(4, 48).fieldOf("min_height").forGetter(FairyChimneyFeature::minHeight),
@@ -81,14 +77,12 @@ public record FairyChimneyFeature(int minHeight, int maxHeight, int maxCount) im
 					double oz = pos.getZ() + 0.5 - centerZ;
 					if (ox * ox + oz * oz > radius * radius) continue;
 					BlockState existing = level.getBlockState(pos);
-					// Below ground only fill gaps, so the chimney never floats
 					if (dy <= 0 ? !existing.isAir() && existing.isSolid() : !existing.canBeReplaced()) continue;
 					level.setBlock(pos, layer, Block.UPDATE_CLIENTS);
 				}
 			}
 		}
 
-		// The thin tip can fall between blocks when the chimney leans, so run a neck up the middle to carry the cap
 		int topX = Mth.floor(base.getX() + 0.5 + leanX * height);
 		int topZ = Mth.floor(base.getZ() + 0.5 + leanZ * height);
 		for (int dy = height - 3; dy < height; dy++) {
@@ -99,7 +93,6 @@ public record FairyChimneyFeature(int minHeight, int maxHeight, int maxCount) im
 		if (height >= 9 && random.nextFloat() < DWELLING_CHANCE) carveDwelling(level, random, base, height, baseRadius);
 	}
 
-	/** A dark, slightly domed basalt hat, wider than the tip it sits on. */
 	private static void buildCap(WorldGenLevel level, RandomSource random, BlockPos center) {
 		double radius = 1.6 + random.nextDouble() * 1.0;
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
@@ -119,7 +112,6 @@ public record FairyChimneyFeature(int minHeight, int maxHeight, int maxCount) im
 		}
 	}
 
-	/** A small doorway or window cut into the side, like the cave houses of Göreme. */
 	private static void carveDwelling(WorldGenLevel level, RandomSource random, BlockPos base, int height, double baseRadius) {
 		Direction side = Direction.Plane.HORIZONTAL.getRandomDirection(random);
 		int y = base.getY() + 1 + random.nextInt(Math.max(1, height / 3));

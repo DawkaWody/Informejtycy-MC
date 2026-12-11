@@ -76,6 +76,8 @@ public class CustomItemGroups {
 				entries.accept(CustomItems.RECYCLABLE_BOTTLE);
 				entries.accept(CustomItems.RARE_RECYCLABLE_BOTTLE);
 				entries.accept(CustomItems.NEW_TESTAMENT);
+				entries.accept(CustomItems.VAPE);
+				entries.accept(CustomItems.CIGARETTE);
 				entries.accept(CustomItems.RIDE_THE_LIGHTNING_MUSIC_DISC);
 				entries.accept(CustomItems.HOLY_WARS_MUSIC_DISC);
 				entries.accept(CustomItems.YOU_MUST_BURN_MUSIC_DISC);
@@ -106,6 +108,7 @@ public class CustomItemGroups {
                 entries.accept(CustomItems.ZMYSIO_ELYTRA);
 				entries.accept(CustomItems.PRESIDENT_HELMET);
 				entries.accept(CustomItems.ZMYSIO_CHESTPLATE);
+				entries.accept(CustomItems.ALPHA_WOLF_MASK);
 			}).build();
 
 	public static void registerAll() {

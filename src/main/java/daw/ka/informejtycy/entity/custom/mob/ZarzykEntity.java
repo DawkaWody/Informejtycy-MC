@@ -65,10 +65,17 @@ public class ZarzykEntity extends Animal implements NeutralMob {
     }
     
     public @Nullable AgeableMob getBreedOffspring(final @NonNull ServerLevel level, final @NonNull AgeableMob partner) {
+        return CustomEntities.ZARZYK.create(level, EntitySpawnReason.BREEDING);
+    }
+
+    @Override
+    public void finalizeSpawnChildFromBreeding(final @NonNull ServerLevel level, final @NonNull Animal partner, final @NonNull AgeableMob baby) {
+        super.finalizeSpawnChildFromBreeding(level, partner, baby);
         if (this.random.nextFloat() < 0.25f)
             level.addFreshEntity(new ItemEntity(level, this.getX(), this.getY(), this.getZ(), new ItemStack(CustomItems.NEW_TESTAMENT)));
-        level.addFreshEntity(new ItemEntity(level, this.getX(), this.getY(), this.getZ(), new ItemStack(Items.GOLD_INGOT, this.random.nextInt(5))));
-        return CustomEntities.ZARZYK.create(level, EntitySpawnReason.BREEDING);
+        int gold = this.random.nextInt(5);
+        if (gold > 0)
+            level.addFreshEntity(new ItemEntity(level, this.getX(), this.getY(), this.getZ(), new ItemStack(Items.GOLD_INGOT, gold)));
     }
 
     public boolean isFood(final ItemStack itemStack) {

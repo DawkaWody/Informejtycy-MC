@@ -30,10 +30,6 @@ public class FacingBlock extends HorizontalDirectionalBlock {
 		this(settings, Shapes.block());
 	}
 
-	/**
-	 * @param northShape outline when facing north, rotated for the other directions.
-	 *                   Collision is clipped to the block's own space.
-	 */
 	public FacingBlock(Properties settings, VoxelShape northShape) {
 		super(settings);
 		registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH));

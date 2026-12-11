@@ -123,7 +123,6 @@ public class InformejtycyRegistry {
 		Registry.register(BuiltInRegistries.ITEM, key, new BlockItem(block, settings));
 	}
 
-	/** For block items that are not a plain {@link BlockItem}, e.g. signs placing a standing or wall variant. */
 	public static <T extends BlockItem> Item registerCustomBlockItem(
 			String name,
 			Item.Properties blockItemSettings,

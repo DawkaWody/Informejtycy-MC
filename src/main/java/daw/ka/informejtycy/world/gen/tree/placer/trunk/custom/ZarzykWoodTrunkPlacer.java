@@ -44,7 +44,7 @@ public class ZarzykWoodTrunkPlacer extends TrunkPlacer {
             placeLog(level, trunkSetter, random, currentPos, tree);
             currentPos = currentPos.above();
         }
-        level.setBlock(currentPos, Blocks.CHERRY_PLANKS.defaultBlockState(), 3);
+        if (validTreePos(level, currentPos)) trunkSetter.accept(currentPos, Blocks.CHERRY_PLANKS.defaultBlockState());
 
         return List.of(new FoliagePlacer.FoliageAttachment(origin, 0, false),
                 new FoliagePlacer.FoliageAttachment(origin.west(), 0, false),

@@ -1,0 +1,35 @@
+{
+  "parent": "informejtycy:eat_light_food",
+  "criteria": {
+    "bred_zarzyks": {
+      "trigger": "minecraft:bred_animals",
+      "conditions": {
+        "child": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "informejtycy:zarzyk"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.informejtycy.breed_zarzyks.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "informejtycy:light_food"
+    },
+    "title": {
+      "translate": "advancements.informejtycy.breed_zarzyks.title"
+    }
+  },
+  "requirements": [
+    [
+      "bred_zarzyks"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

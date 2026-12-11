@@ -1,0 +1,30 @@
+{
+  "parent": "informejtycy:",
+  "criteria": {
+    "entered_istanbul": {
+      "conditions": {
+        "to": "informejtycy:istanbul"
+      },
+      "trigger": "minecraft:changed_dimension"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.informejtycy.enter_istanbul.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "informejtycy:cigarette"
+    },
+    "title": {
+      "translate": "advancements.informejtycy.enter_istanbul.title"
+    }
+  },
+  "requirements": [
+    [
+      "entered_istanbul"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

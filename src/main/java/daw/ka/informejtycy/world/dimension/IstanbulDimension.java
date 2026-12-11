@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/** The Istanbul hallucination: entered by smoking, left through the exit portal at its centre. */
 public class IstanbulDimension {
 	public static final ResourceKey<Level> LEVEL = ResourceKey.create(Registries.DIMENSION, InformejtycyRegistry.id("istanbul"));
 
@@ -35,16 +34,13 @@ public class IstanbulDimension {
 	public static final ResourceKey<Biome> ISTANBUL_HILLS = biome("istanbul_hills");
 	public static final ResourceKey<Biome> ZARZYK_PLAINS = biome("zarzyk_plains");
 
-	// On the plaza south of the exit portal, looking at the portal and the mosque behind it
 	private static final BlockPos ARRIVAL = new BlockPos(0, 0, 26);
 	private static final float ARRIVAL_YAW = 180.0F;
 
-	/** /gamerule informejtycy:disable_istanbul true stops anyone from entering, like a disable-the-end rule. */
 	public static final GameRule<Boolean> DISABLE_ISTANBUL = GameRuleBuilder.forBoolean(false)
 			.category(GameRuleCategory.MISC)
 			.buildAndRegister(InformejtycyRegistry.id("disable_istanbul"));
 
-	// Players who have smoked and are waiting for the hallucination to kick in, with the ticks left
 	private static final Map<UUID, Integer> PENDING_ENTRIES = new HashMap<>();
 
 	public static void register() {
@@ -59,7 +55,6 @@ public class IstanbulDimension {
 		return level.getGameRules().get(DISABLE_ISTANBUL);
 	}
 
-	/** Sends the player into the hallucination once the given number of ticks has passed. */
 	public static void enterAfter(ServerPlayer player, int delay) {
 		PENDING_ENTRIES.put(player.getUUID(), delay);
 	}
@@ -79,7 +74,6 @@ public class IstanbulDimension {
 		}
 	}
 
-	/** Sends the player into the hallucination, in front of the exit portal. */
 	public static boolean enter(ServerPlayer player) {
 		ServerLevel istanbul = player.level().getServer().getLevel(LEVEL);
 		if (istanbul == null || player.level() == istanbul || isDisabled(player.level())) return false;
@@ -91,7 +85,6 @@ public class IstanbulDimension {
 		return true;
 	}
 
-	/** Wakes the player up from the hallucination at their respawn point. */
 	public static boolean wakeUp(ServerPlayer player) {
 		if (player.level().dimension() != LEVEL) return false;
 

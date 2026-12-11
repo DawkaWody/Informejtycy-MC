@@ -58,6 +58,11 @@ public abstract class ActionGoal extends Goal {
 	}
 
 	@Override
+	public boolean isInterruptable() {
+		return false;
+	}
+
+	@Override
 	public boolean requiresUpdateEveryTick() {
 		return true;
 	}

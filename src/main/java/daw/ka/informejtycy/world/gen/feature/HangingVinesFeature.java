@@ -16,14 +16,12 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import org.jspecify.annotations.NonNull;
 
-/** Jungle vines hanging down cave walls, a few strands around each attempt. */
 public record HangingVinesFeature(int maxLength, int strands) implements Feature {
 	public static final MapCodec<HangingVinesFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.intRange(1, 32).fieldOf("max_length").forGetter(HangingVinesFeature::maxLength),
 			Codec.intRange(1, 32).fieldOf("strands").forGetter(HangingVinesFeature::strands)
 	).apply(instance, HangingVinesFeature::new));
 
-	// Stay away from the open sky, the vines belong to the caves
 	private static final int MIN_DEPTH_BELOW_SURFACE = 6;
 
 	@Override

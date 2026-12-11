@@ -18,7 +18,6 @@ import net.minecraft.world.level.levelgen.structure.StructurePiece;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import org.jspecify.annotations.NonNull;
 
-/** A round pond with a wobbly shore, sandy banks, reeds and lily pads. */
 public class PondPiece extends StructurePiece {
 	public static final int BANK = 4;
 	private static final int CLEAR_HEIGHT = 14;
@@ -102,7 +101,6 @@ public class PondPiece extends StructurePiece {
 		}
 	}
 
-	/** Slopes the bank down to the water's edge and keeps it watertight. */
 	private void shapeBank(WorldGenLevel level, RandomSource random, BlockPos.MutableBlockPos pos, int x, int z, double fromShore) {
 		int allowedTop = waterY + Mth.floor(fromShore * 1.5);
 		int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;

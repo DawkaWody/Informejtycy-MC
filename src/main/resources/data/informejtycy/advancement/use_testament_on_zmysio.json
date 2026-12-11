@@ -9,6 +9,7 @@
     "description": {
       "translate": "advancements.informejtycy.use_testament_on_zmysio.description"
     },
+    "frame": "goal",
     "icon": {
       "count": 1,
       "id": "informejtycy:new_testament"

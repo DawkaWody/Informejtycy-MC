@@ -87,8 +87,9 @@ public class VapeItem extends Item {
         ItemStack slotStack = slot.getItem();
 
         if (clickAction == ClickAction.PRIMARY && !slotStack.isEmpty()) {
-            if (contents.canInsert(slotStack)) {
-                stack.set(CustomDataComponents.VAPE_CONTENTS, contents.insert(slot.safeTake(1, 1, player)));
+            ItemStack taken = contents.canInsert(slotStack) ? slot.safeTake(1, 1, player) : ItemStack.EMPTY;
+            if (!taken.isEmpty()) {
+                stack.set(CustomDataComponents.VAPE_CONTENTS, contents.insert(taken));
                 playInsertSound(player);
             } else {
                 playInsertFailSound(player);

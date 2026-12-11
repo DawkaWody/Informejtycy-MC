@@ -431,6 +431,9 @@ public final class IPCClient implements Closeable
             }
         });
 
+        // Daemon so a blocked pipe read can never keep the JVM alive after the game closes.
+        readThread.setName("Informejtycy-DiscordIPC-Reader");
+        readThread.setDaemon(true);
         LOGGER.debug("Starting IPCClient reading thread!");
         readThread.start();
     }

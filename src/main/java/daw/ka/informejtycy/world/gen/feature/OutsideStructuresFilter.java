@@ -19,7 +19,6 @@ import org.jspecify.annotations.NonNull;
 
 import java.util.Map;
 
-/** Keeps trees, bushes and other decorations from growing on, in or right next to any structure piece. */
 public record OutsideStructuresFilter(int margin) implements PlacementFilter {
 	public static final MapCodec<OutsideStructuresFilter> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 			Codec.intRange(0, 16).fieldOf("margin").forGetter(OutsideStructuresFilter::margin)

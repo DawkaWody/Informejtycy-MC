@@ -23,10 +23,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-/**
- * One chunk of the capital's streets: the plaza around the portal, the court in front of the mosque, the ring roads,
- * the avenues and their lamps. Only natural ground is paved, so buildings placed before or after are never touched.
- */
 public class CapitalRoadPiece extends StructurePiece {
 	private static final int LAMP_SPACING = 16;
 	private static final double LAMP_OFFSET = IstanbulCapitalLayout.AVENUE_HALF_WIDTH + 1.5;
@@ -111,7 +107,6 @@ public class CapitalRoadPiece extends StructurePiece {
 		}
 	}
 
-	/** The paving of a block column, or null where the capital has no street. */
 	public static BlockState roadBlock(int x, int z, boolean mosquePresent) {
 		double distance = Math.sqrt((double) x * x + (double) z * z);
 		if (distance <= IstanbulCapitalLayout.PLAZA_RADIUS) {
@@ -122,7 +117,6 @@ public class CapitalRoadPiece extends StructurePiece {
 			return Math.floorMod(x, 8) == 0 ? Blocks.CUT_SANDSTONE.defaultBlockState() : Blocks.SMOOTH_SANDSTONE.defaultBlockState();
 		}
 		if (IstanbulCapitalLayout.MOSQUE_AREA.isInside(x, 0, z)) {
-			// Placeholder until the mosque template exists
 			if (mosquePresent) return null;
 			return Math.floorMod(x, 8) == 0 || Math.floorMod(z, 8) == 0
 					? Blocks.CUT_SANDSTONE.defaultBlockState() : Blocks.SMOOTH_SANDSTONE.defaultBlockState();
