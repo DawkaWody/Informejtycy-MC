@@ -1,7 +1,6 @@
 package daw.ka.informejtycy.client;
 
 import daw.ka.informejtycy.Informejtycy;
-import daw.ka.informejtycy.client.anticheat.InformejtycyAnticheatClient;
 import daw.ka.informejtycy.client.renderer.entity.alphawolf.AlphaWolfRenderer;
 import daw.ka.informejtycy.client.renderer.entity.projectile.cigarette.CigaretteProjectileRenderer;
 import daw.ka.informejtycy.client.renderer.entity.projectile.meteor.MeteorProjectileRenderer;
@@ -160,7 +159,6 @@ public class InformejtycyClient implements ClientModInitializer {
 			}
 		});
 
-		InformejtycyAnticheatClient.init();
 		initializeDiscord();
 	}
 
