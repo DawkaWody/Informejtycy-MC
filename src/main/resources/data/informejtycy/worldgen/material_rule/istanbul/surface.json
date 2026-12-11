@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "informejtycy:central_biome"
+        ]
+      },
+      "then_run": "informejtycy:istanbul/central_biome"
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "informejtycy:regina_deserts"
+        ]
+      },
+      "then_run": "informejtycy:istanbul/regina_deserts"
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "informejtycy:istanbul_hills"
+        ]
+      },
+      "then_run": "informejtycy:istanbul/istanbul_hills"
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:biome",
+        "biome_is": [
+          "informejtycy:zarzyk_plains"
+        ]
+      },
+      "then_run": "informejtycy:istanbul/zarzyk_plains"
+    }
+  ]
+}

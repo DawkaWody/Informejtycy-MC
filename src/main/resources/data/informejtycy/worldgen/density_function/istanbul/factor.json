@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:lerp",
+    "alpha": "informejtycy:istanbul/flatten_alpha",
+    "first": 12.0,
+    "second": "informejtycy:istanbul/natural_factor"
+  }
+}

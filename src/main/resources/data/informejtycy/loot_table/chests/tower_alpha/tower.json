@@ -2,16 +2,33 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "rolls": {
-        "type": "minecraft:uniform",
-        "min": 2,
-        "max": 4
-      },
+      "rolls": 1,
       "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 5
+        },
         {
           "type": "minecraft:item",
           "name": "informejtycy:new_testament",
-          "weight": 1
+          "weight": 3
+        },
+        {
+          "type": "minecraft:loot_table",
+          "weight": 2,
+          "value": {
+            "pools": [
+              {
+                "rolls": 2,
+                "entries": [
+                  {
+                    "type": "minecraft:item",
+                    "name": "informejtycy:new_testament"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },

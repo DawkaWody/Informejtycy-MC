@@ -35,6 +35,7 @@ public class CustomItems {
 	public static Item DARK_GLOWSTONE_DUST;
 	public static Item TALISMAN_OF_SHRIEK;
     public static Item VAPE;
+    public static Item CIGARETTE;
 	public static Item PLUS;
 	public static Item RECYCLABLE_BOTTLE;
 	public static Item RARE_RECYCLABLE_BOTTLE;
@@ -91,6 +92,7 @@ public class CustomItems {
     public static final Item.Properties TALISMAN_OF_SHRIEK_SETTINGS = new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.UNCOMMON);
     public static final Item.Properties VAPE_SETTINGS = new Item.Properties().stacksTo(1).fireResistant().rarity(Rarity.UNCOMMON)
             .component(CustomDataComponents.VAPE_CONTENTS, VapeContents.EMPTY);
+    public static final Item.Properties CIGARETTE_SETTINGS = new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON);
     public static final Item.Properties PLUS_SETTINGS = new Item.Properties().stacksTo(64).fireResistant().rarity(Rarity.UNCOMMON);
 	public static final Item.Properties RECYCLABLE_BOTTLE_SETTINGS = new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON);
 	public static final Item.Properties RARE_RECYCLABLE_BOTTLE_SETTINGS = new Item.Properties().stacksTo(1).rarity(Rarity.RARE);
@@ -159,6 +161,7 @@ public class CustomItems {
         DARK_GLOWSTONE_DUST = InformejtycyRegistry.registerItem("dark_glowstone_dust", DARK_GLOWSTONE_DUST_SETTINGS, CreativeModeTabs.INGREDIENTS);
         TALISMAN_OF_SHRIEK = InformejtycyRegistry.registerCustomItem("talisman_of_shriek", TALISMAN_OF_SHRIEK_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES, ShriekTalismanItem.class);
         VAPE = InformejtycyRegistry.registerCustomItem("vape", VAPE_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES, VapeItem.class);
+        CIGARETTE = InformejtycyRegistry.registerCustomItem("cigarette", CIGARETTE_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES, CigaretteItem.class);
         PLUS = InformejtycyRegistry.registerItem("plus", PLUS_SETTINGS, CreativeModeTabs.INGREDIENTS);
 		RECYCLABLE_BOTTLE = InformejtycyRegistry.registerItem("recyclable_bottle", RECYCLABLE_BOTTLE_SETTINGS, CreativeModeTabs.INGREDIENTS);
 		RARE_RECYCLABLE_BOTTLE = InformejtycyRegistry.registerItem("rare_recyclable_bottle", RARE_RECYCLABLE_BOTTLE_SETTINGS, CreativeModeTabs.INGREDIENTS);

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:sequence",
+  "sequence": [
+    "minecraft:bedrock_floor",
+    "minecraft:overworld/copper_ore_vein",
+    {
+      "type": "minecraft:ore_vein",
+      "density": "informejtycy:istanbul/ore_vein/gold_density",
+      "filler_block": "minecraft:terracotta",
+      "filler_gap": "minecraft:overworld/ore_vein/gap",
+      "ore_block": "minecraft:gold_ore",
+      "raw_ore_block": "minecraft:raw_gold_block",
+      "raw_ore_chance": 0.02,
+      "richness": "minecraft:overworld/ore_vein/richness"
+    },
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:above_preliminary_surface"
+      },
+      "then_run": "informejtycy:istanbul/surface"
+    }
+  ]
+}

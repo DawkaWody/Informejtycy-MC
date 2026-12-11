@@ -115,6 +115,7 @@
   "item.informejtycy.talisman_of_shriek": "Talisman of Shriek",
   "item.informejtycy.new_testament": "New Testament",
   "item.informejtycy.vape": "Vape",
+  "item.informejtycy.cigarette": "Cigarette",
   "item.informejtycy.plus": "Plus",
   "item.informejtycy.recyclable_bottle": "Recyclable Bottle",
   "item.informejtycy.rare_recyclable_bottle": "Rare Recyclable Bottle",
@@ -233,6 +234,13 @@
   "tooltip.informejtycy.talisman_of_shriek": "Aka Talisman of Shrek",
   "tooltip.informejtycy.recyclable_bottle": "🎶 Kaucyjnyy michał otwórz drzwii 🎶",
   "tooltip.informejtycy.vape": "Ulubiona zabawka Mikiego",
+  "subtitles.informejtycy.item.cigarette.light": "Cigarette lit",
+  "subtitles.informejtycy.item.cigarette.inhale": "Someone takes a drag",
+  "subtitles.informejtycy.item.cigarette.crackle": "Cigarette smoulders",
+  "subtitles.informejtycy.item.cigarette.exhale": "Smoke exhaled",
+  "gamerule.informejtycy.disable_istanbul": "Disable Istanbul",
+  "message.informejtycy.istanbul_disabled": "Istanbul is disabled on this server",
+  "tooltip.informejtycy.cigarette": "Jeden buch i jesteś w Stambule",
   "tooltip.informejtycy.new_testament.line1": "Książka przeznaczona do",
   "tooltip.informejtycy.new_testament.line2": "bezpłatnego rozpowszechniania",
 
@@ -284,6 +292,11 @@
   "tag.item.informejtycy.zmysio_repair": "zmysio_repair",
   "tag.item.informejtycy.istanbul_logs": "istanbul_logs",
   "tag.item.informejtycy.zarzyk_logs": "zarzyk_logs",
+
+  "biome.informejtycy.central_biome": "Istanbul Centre",
+  "biome.informejtycy.regina_deserts": "Regina Deserts",
+  "biome.informejtycy.istanbul_hills": "Istanbul Hills",
+  "biome.informejtycy.zarzyk_plains": "Zarzyk Plains",
 
   "menu.sendFeedback": "GitHub",
   "menu.reportBugs": "Informejtycy.pl",

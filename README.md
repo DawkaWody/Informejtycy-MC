@@ -6,11 +6,12 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 - [x] Zestawy drewna - istanbul, zarzyk
 - [x] Generacja drzew
 - [x] Boss - Wilk Alfa
-- [ ] Features (nwm jakie)
-- [ ] Biomy
-- [ ] Generacja
+- [x] Features
+- [x] Biomy
+- [x] Generacja
 - [ ] Struktury (prawie gotowe - antek się leni)
-- [ ] Portal
+- [x] Papieros wejściowy
+- [ ] Portal wyjściowy
 
 ### Nowe funkcje
 - [x] Rozmnażanie Zarzyków

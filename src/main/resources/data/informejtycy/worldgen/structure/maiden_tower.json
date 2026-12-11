@@ -1,15 +1,12 @@
 {
-  "type": "minecraft:jigsaw",
-  "start_pool": "informejtycy:maiden_tower/start_pool",
-  "size": 1,
-  "max_distance_from_center": 80,
+  "type": "informejtycy:pond",
+  "template": "informejtycy:maiden_tower",
+  "radius": 22,
+  "depth": 6,
+  "sink": 6,
+  "max_slope": 8,
   "biomes": "#informejtycy:has_structure/maiden_tower",
   "step": "surface_structures",
-  "start_height": {
-    "absolute": -6
-  },
-  "project_start_to_heightmap": "WORLD_SURFACE_WG",
-  "use_expansion_hack": false,
-  "liquid_settings": "ignore_waterlogging",
+  "terrain_adaptation": "none",
   "spawn_overrides": {}
 }

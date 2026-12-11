@@ -1,0 +1,68 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:lerp",
+      "alpha": "informejtycy:istanbul/flatten_alpha",
+      "first": -0.4414,
+      "second": {
+        "type": "minecraft:add",
+        "left": -0.45,
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:add",
+            "left": "informejtycy:istanbul/natural_offset",
+            "right": 0.45
+          },
+          "right": 0.62
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:noise",
+                  "noise": "informejtycy:istanbul_basin",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                },
+                "right": -0.3
+              },
+              "right": 4.0
+            },
+            "min": 0.0,
+            "max": 1.0
+          },
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": {
+                "type": "minecraft:add",
+                "left": "informejtycy:istanbul/vegetation",
+                "right": -0.05
+              },
+              "right": 5.0
+            },
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "right": "informejtycy:istanbul/flatten_alpha"
+      },
+      "right": -0.075
+    }
+  }
+}

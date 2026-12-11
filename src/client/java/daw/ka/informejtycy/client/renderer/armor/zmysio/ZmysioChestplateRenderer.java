@@ -1,4 +1,4 @@
-package daw.ka.informejtycy.client.renderer.zmysio;
+package daw.ka.informejtycy.client.renderer.armor.zmysio;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import daw.ka.informejtycy.InformejtycyRegistry;

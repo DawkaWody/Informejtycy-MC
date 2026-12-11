@@ -1,4 +1,4 @@
-package daw.ka.informejtycy.client.renderer.zmysio;
+package daw.ka.informejtycy.client.renderer.armor.zmysio;
 
 import daw.ka.informejtycy.InformejtycyRegistry;
 import net.minecraft.client.model.HumanoidModel;

@@ -165,6 +165,14 @@ public class InformejtycyRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(CustomItems.CONCENTRATED_ZARZYK_GEL), has(CustomItems.CONCENTRATED_ZARZYK_GEL))
 						.save(this.output, "president_helmet");
 
+				shapeless(RecipeCategory.MISC, CustomItems.CIGARETTE, 1)
+						.requires(Items.SHORT_GRASS)
+						.requires(Items.GUNPOWDER)
+						.requires(Items.PAPER)
+						.requires(CustomItems.GOLDEN_WOLF)
+						.unlockedBy(getHasName(CustomItems.GOLDEN_WOLF), has(CustomItems.GOLDEN_WOLF))
+						.save(this.output);
+
 				shapeless(RecipeCategory.MISC, CustomItems.SILVER_WOLF, 9)
 						.requires(CustomBlocks.SILVER_WOLF_BLOCK)
 						.unlockedBy(getHasName(CustomBlocks.SILVER_WOLF_BLOCK), has(CustomBlocks.SILVER_WOLF_BLOCK))

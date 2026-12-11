@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:min",
+      "left": {
+        "type": "minecraft:slice",
+        "axis": "y",
+        "coordinate": 0,
+        "input": {
+          "type": "minecraft:distance_to_point",
+          "metric": "euclidean",
+          "point": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:slice",
+          "axis": "y",
+          "coordinate": 0,
+          "input": {
+            "type": "minecraft:distance_to_point",
+            "metric": "euclidean",
+            "point": [
+              0,
+              0,
+              -114
+            ]
+          }
+        },
+        "right": 60.0
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:noise",
+        "noise": "informejtycy:istanbul_edge",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      },
+      "right": 18.0
+    }
+  }
+}

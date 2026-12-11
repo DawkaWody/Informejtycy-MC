@@ -1,0 +1,53 @@
+{
+  "type": "minecraft:jigsaw",
+  "start_pool": "informejtycy:istanbul_village/tower_center",
+  "size": 5,
+  "max_distance_from_center": 80,
+  "biomes": "#informejtycy:has_structure/istanbul_village",
+  "step": "underground_decoration",
+  "start_height": {
+    "absolute": -24
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "terrain_adaptation": "beard_thin",
+  "use_expansion_hack": true,
+  "liquid_settings": "ignore_waterlogging",
+  "pool_aliases": [
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/houses",
+      "target": "informejtycy:istanbul_village/houses"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/zombie/houses",
+      "target": "informejtycy:istanbul_village/houses"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/streets",
+      "target": "minecraft:village/desert/zombie/streets"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/villagers",
+      "target": "minecraft:empty"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/desert/zombie/villagers",
+      "target": "minecraft:empty"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/common/iron_golem",
+      "target": "minecraft:empty"
+    },
+    {
+      "type": "minecraft:direct",
+      "alias": "minecraft:village/common/cats",
+      "target": "minecraft:empty"
+    }
+  ],
+  "spawn_overrides": {}
+}

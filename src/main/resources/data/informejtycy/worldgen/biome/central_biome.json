@@ -1,0 +1,128 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 9000,
+        "min_delay": 3000,
+        "sound": "informejtycy:music.istanbul"
+      },
+      "creative": {
+        "max_delay": 9000,
+        "min_delay": 3000,
+        "sound": "informejtycy:music.istanbul"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "type": "minecraft:bat",
+              "count": 8,
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "type": "minecraft:camel",
+              "count": 1,
+              "weight": 1
+            },
+            {
+              "type": "minecraft:rabbit",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 3,
+                "min_inclusive": 2
+              },
+              "weight": 4
+            }
+          ],
+          "monster": [
+            {
+              "type": "minecraft:creeper",
+              "count": 4,
+              "weight": 100
+            }
+          ],
+          "underground_water_creature": [
+            {
+              "type": "minecraft:glow_squid",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 6,
+                "min_inclusive": 4
+              },
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/water_fog_color": "#0b4a4a",
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:end_rod"
+          },
+          "probability": 0.0012
+        }
+      ],
+      "modifier": "append"
+    }
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "foliage_color": "#aea42a",
+    "grass_color": "#bfb755",
+    "water_color": "#2ec4bc"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_andesite_lower",
+      "informejtycy:chiseled_sandstone_underground",
+      "informejtycy:sandstone_underground",
+      "minecraft:ore_gold_extra",
+      "informejtycy:ore_gold_istanbul",
+      "informejtycy:ore_copper_istanbul",
+      "informejtycy:silver_wolf_ore_istanbul",
+      "minecraft:disk_sand",
+      "minecraft:disk_clay",
+      "minecraft:disk_gravel"
+    ],
+    [],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "minecraft:glow_lichen",
+      "informejtycy:hanging_vines",
+      "informejtycy:istanbul_tree_central",
+      "informejtycy:patch_dry_grass_central",
+      "informejtycy:patch_dead_bush_central"
+    ],
+    [
+      "informejtycy:random_sand_facing"
+    ]
+  ],
+  "has_precipitation": false,
+  "temperature": 2.0
+}

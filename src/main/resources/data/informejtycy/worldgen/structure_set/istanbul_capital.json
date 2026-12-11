@@ -1,0 +1,11 @@
+{
+  "structures": [
+    {
+      "structure": "informejtycy:istanbul_capital",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "informejtycy:istanbul_capital"
+  }
+}

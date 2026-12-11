@@ -1,0 +1,120 @@
+{
+  "type": "informejtycy:istanbul",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "informejtycy:istanbul",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "informejtycy:central_biome",
+          "parameters": {
+            "temperature": [
+              2.0,
+              2.0
+            ],
+            "humidity": [
+              -2.0,
+              2.0
+            ],
+            "continentalness": [
+              -2.0,
+              2.0
+            ],
+            "erosion": [
+              -2.0,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "informejtycy:istanbul_hills",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              1.5
+            ],
+            "humidity": [
+              -2.0,
+              2.0
+            ],
+            "continentalness": [
+              -2.0,
+              2.0
+            ],
+            "erosion": [
+              -2.0,
+              -0.16
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "informejtycy:regina_deserts",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              1.5
+            ],
+            "humidity": [
+              -2.0,
+              0.0
+            ],
+            "continentalness": [
+              -2.0,
+              2.0
+            ],
+            "erosion": [
+              -0.16,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "informejtycy:zarzyk_plains",
+          "parameters": {
+            "temperature": [
+              -2.0,
+              1.5
+            ],
+            "humidity": [
+              0.0,
+              2.0
+            ],
+            "continentalness": [
+              -2.0,
+              2.0
+            ],
+            "erosion": [
+              -0.16,
+              2.0
+            ],
+            "weirdness": [
+              -2.0,
+              2.0
+            ],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

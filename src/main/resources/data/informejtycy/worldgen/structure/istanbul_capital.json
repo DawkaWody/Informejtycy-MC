@@ -1,0 +1,7 @@
+{
+  "type": "informejtycy:istanbul_capital",
+  "biomes": "#informejtycy:has_structure/istanbul_capital",
+  "step": "underground_decoration",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {}
+}

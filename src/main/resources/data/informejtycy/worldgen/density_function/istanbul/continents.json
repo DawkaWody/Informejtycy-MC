@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:clamp",
+    "input": {
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
+        "left": "minecraft:overworld/continents",
+        "right": 0.45
+      },
+      "right": 0.42
+    },
+    "min": -0.05,
+    "max": 1.0
+  }
+}

@@ -9,8 +9,8 @@ import daw.ka.informejtycy.client.renderer.entity.projectile.milk.MilkProjectile
 import daw.ka.informejtycy.client.renderer.entity.projectile.rock.RockProjectileRenderer;
 import daw.ka.informejtycy.client.renderer.entity.zarzyk.ZarzykEntityModel;
 import daw.ka.informejtycy.client.renderer.entity.zarzyk.ZarzykEntityRenderer;
-import daw.ka.informejtycy.client.renderer.zmysio.ZmysioChestplateModel;
-import daw.ka.informejtycy.client.renderer.zmysio.ZmysioChestplateRenderer;
+import daw.ka.informejtycy.client.renderer.armor.zmysio.ZmysioChestplateModel;
+import daw.ka.informejtycy.client.renderer.armor.zmysio.ZmysioChestplateRenderer;
 import daw.ka.informejtycy.client.renderer.entity.zmysio.ZmysioEntityModel;
 import daw.ka.informejtycy.client.renderer.entity.zmysio.ZmysioEntityRenderer;
 import daw.ka.informejtycy.client.gui.TitleScreenVideo;
@@ -144,6 +144,10 @@ public class InformejtycyClient implements ClientModInitializer {
 				case "vape":
 					lines.add(Component.translatable("tooltip.informejtycy.vape")
 							.withStyle(style -> style.withColor(ChatFormatting.GRAY)));
+					break;
+				case "cigarette":
+					lines.add(Component.translatable("tooltip.informejtycy.cigarette")
+							.withStyle(style -> style.withColor(ChatFormatting.GRAY).withItalic(true)));
 					break;
 				case "new_testament":
 					lines.add(Component.translatable("tooltip.informejtycy.new_testament.line1")

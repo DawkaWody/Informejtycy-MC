@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:block_pile",
+  "state_provider": {
+    "type": "minecraft:rotated",
+    "state": {
+      "id": "minecraft:bone_block",
+      "properties": {
+        "axis": "y"
+      }
+    }
+  }
+}

@@ -14,6 +14,12 @@ public class CustomSounds {
 	public static SoundEvent WOLF_VOICE;
 	public static SoundEvent WOLF_UNMASK;
 	public static SoundEvent WOLF_DIE;
+	// Istanbul
+	public static SoundEvent MUSIC_ISTANBUL;
+	public static SoundEvent CIGARETTE_LIGHT;
+	public static SoundEvent CIGARETTE_INHALE;
+	public static SoundEvent CIGARETTE_CRACKLE;
+	public static SoundEvent CIGARETTE_EXHALE;
     // Music Discs
 	public static SoundEvent RIDE_THE_LIGHTNING;
 	public static SoundEvent HOLY_WARS;
@@ -48,6 +54,12 @@ public class CustomSounds {
 		WOLF_VOICE = InformejtycyRegistry.registerSoundEvent("wolf_voice");
 		WOLF_UNMASK = InformejtycyRegistry.registerSoundEvent("wolf_unmask");
 		WOLF_DIE = InformejtycyRegistry.registerSoundEvent("wolf_die");
+		// Istanbul
+		MUSIC_ISTANBUL = InformejtycyRegistry.registerSoundEvent("music.istanbul");
+		CIGARETTE_LIGHT = InformejtycyRegistry.registerSoundEvent("item.cigarette.light");
+		CIGARETTE_INHALE = InformejtycyRegistry.registerSoundEvent("item.cigarette.inhale");
+		CIGARETTE_CRACKLE = InformejtycyRegistry.registerSoundEvent("item.cigarette.crackle");
+		CIGARETTE_EXHALE = InformejtycyRegistry.registerSoundEvent("item.cigarette.exhale");
         // Music Discs
 		THUNDERSTRUCK = InformejtycyRegistry.registerSoundEvent("thunderstruck");
 		RIDE_THE_LIGHTNING = InformejtycyRegistry.registerSoundEvent("ride_the_lightning");

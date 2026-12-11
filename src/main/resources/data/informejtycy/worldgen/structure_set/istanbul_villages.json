@@ -1,0 +1,23 @@
+{
+  "structures": [
+    {
+      "structure": "informejtycy:istanbul_village",
+      "weight": 2
+    },
+    {
+      "structure": "informejtycy:istanbul_village_tower",
+      "weight": 2
+    },
+    {
+      "structure": "informejtycy:istanbul_town",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "linear",
+    "separation": 8,
+    "spacing": 28,
+    "salt": 718293645
+  }
+}

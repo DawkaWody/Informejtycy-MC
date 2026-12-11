@@ -1,0 +1,165 @@
+{
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 9000,
+        "min_delay": 3000,
+        "sound": "informejtycy:music.istanbul"
+      },
+      "creative": {
+        "max_delay": 9000,
+        "min_delay": 3000,
+        "sound": "informejtycy:music.istanbul"
+      }
+    },
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [
+            {
+              "type": "minecraft:bat",
+              "count": 8,
+              "weight": 10
+            }
+          ],
+          "creature": [
+            {
+              "type": "minecraft:horse",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 6,
+                "min_inclusive": 2
+              },
+              "weight": 3
+            },
+            {
+              "type": "minecraft:donkey",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 3,
+                "min_inclusive": 1
+              },
+              "weight": 2
+            },
+            {
+              "type": "minecraft:sheep",
+              "count": 4,
+              "weight": 8
+            },
+            {
+              "type": "minecraft:rabbit",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 3,
+                "min_inclusive": 2
+              },
+              "weight": 6
+            },
+            {
+              "type": "minecraft:camel",
+              "count": 1,
+              "weight": 1
+            }
+          ],
+          "monster": [
+            {
+              "type": "minecraft:creeper",
+              "count": 4,
+              "weight": 100
+            }
+          ],
+          "underground_water_creature": [
+            {
+              "type": "minecraft:glow_squid",
+              "count": {
+                "type": "minecraft:uniform",
+                "max_inclusive": 6,
+                "min_inclusive": 4
+              },
+              "weight": 10
+            }
+          ]
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.07,
+    "minecraft:visual/water_fog_color": "#0b4a4a",
+    "minecraft:visual/ambient_particles": {
+      "argument": [
+        {
+          "particle": {
+            "type": "minecraft:spore_blossom_air"
+          },
+          "probability": 0.004
+        }
+      ],
+      "modifier": "append"
+    }
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
+  ],
+  "downfall": 0.0,
+  "effects": {
+    "foliage_color": "#9aa24c",
+    "grass_color": "#a9b060",
+    "water_color": "#2ec4bc"
+  },
+  "features": [
+    [],
+    [
+      "informejtycy:lake_water_plains"
+    ],
+    [
+      "informejtycy:travertine_terraces_plains"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_granite_lower",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_diorite_lower",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_andesite_lower",
+      "informejtycy:chiseled_sandstone_underground",
+      "informejtycy:sandstone_underground",
+      "minecraft:ore_gold_extra",
+      "informejtycy:ore_gold_istanbul",
+      "informejtycy:ore_copper_istanbul",
+      "informejtycy:silver_wolf_ore_istanbul",
+      "minecraft:disk_sand",
+      "minecraft:disk_clay",
+      "minecraft:disk_gravel"
+    ],
+    [],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "minecraft:glow_lichen",
+      "informejtycy:hanging_vines",
+      "informejtycy:zarzyk_tree_plains",
+      "informejtycy:zarzyk_shrub_plains",
+      "minecraft:patch_leaf_litter",
+      "informejtycy:patch_grass_plains",
+      "informejtycy:patch_dry_grass_plains",
+      "minecraft:patch_bush",
+      "minecraft:patch_sugar_cane_desert",
+      "minecraft:patch_firefly_bush_near_water"
+    ],
+    [
+      "informejtycy:random_sand_facing"
+    ]
+  ],
+  "has_precipitation": false,
+  "temperature": 2.0
+}

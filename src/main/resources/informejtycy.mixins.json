@@ -13,8 +13,9 @@
     "MixinArmorProtection",
     "MixinStructureTemplateLeash",
     "LivingEntityAccessor",
-    "MixinMaceSmashCap",
-    "MixinLungeCooldown"
+    "MixinLungeCooldown",
+    "VillagerTypeAccessor",
+    "MixinBeardifierTowerAlpha"
   ],
   "injectors": {
     "defaultRequire": 1
