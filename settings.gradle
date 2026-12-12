@@ -7,3 +7,24 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
+
+// Optional anticheat (separate repo). Set anticheat_path, e.g. in ~/.gradle/gradle.properties, to bundle
+// it into the client/server jars; leave it empty to build without it (-Panticheat_path= for one build).
+def anticheatPath = providers.gradleProperty('anticheat_path').getOrElse('').trim()
+if (anticheatPath) {
+    if (anticheatPath.startsWith('~/')) {
+        anticheatPath = System.getProperty('user.home') + anticheatPath.substring(1)
+    }
+    def anticheatDir = file(anticheatPath)
+    if (!new File(anticheatDir, 'settings.gradle').isFile() && !new File(anticheatDir, 'settings.gradle.kts').isFile()) {
+        throw new GradleException("anticheat_path='${anticheatPath}' is not a Gradle build (no settings.gradle in ${anticheatDir}). " +
+                "Fix the path or pass -Panticheat_path= to build without the anticheat.")
+    }
+    includeBuild(anticheatDir) {
+        name = 'anticheat'
+        dependencySubstitution {
+            substitute module('daw.ka:informejtycy-anticheat') using project(':client')
+            substitute module('daw.ka:informejtycy-anticheat-server') using project(':server')
+        }
+    }
+}

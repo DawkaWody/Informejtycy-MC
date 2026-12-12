@@ -31,6 +31,32 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 - [x] Rebalance na bronie: mace i spear
 - [ ] Różne inne bugi
 
+## AKTUALIZACJA 2.0
+### Nowości:
+   - Dodano nowy wymiar - Stambuł wraz z jego czterema biomami
+   - Dodano różne struktury w stambule
+   - Nowy boss - Wilk Alfa z nowymi atakami i watahą Zalesiów
+   - Dodano Pałkę Zielińskiego i Napierśnik Zmysia
+   - Dodano zestawy drewna stambułowego i zarzykowego
+   - Dodano rozmnażanie zarzyków
+   - Dodano możliwość testamentowania graczy
+   - Dodano vape i papierosa
+   - Dodano ranking kaucji (/kaucja top)
+   - Nowa płyta muzyczna - "Tung Tung Tung Sahur"
+   - Nowe osiągnięcia
+### Zmiany:
+   - Debuff na mace i włócznię
+   - Podniesiono limit zbroi
+   - Zbalansowano nagrody z kaucjomatu
+   - Ograniczono dropy dark glowstone'a do 4
+   - Zoptymalizowano wideo na ekranie głównym (teraz mod waży mniej niż interstellar xd)
+### Poprawki:
+   - Maszyny nie usuwają już przedmiotów po zniszczeniu
+   - Naprawiono błędy Zmysia i Wilka Alfy
+   - Naprawiono renderowanie z Sodium
+   - Odseparowano anticheata
+   - Wiele innych poprawek
+
 ## Buildowanie (tutorial dla debili)
 
 ### 1. Zainstaluj:

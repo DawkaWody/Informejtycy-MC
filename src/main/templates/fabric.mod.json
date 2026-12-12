@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "informejtycy",
+  "version": "${version}",
+  "name": "Informejtycy",
+  "description": "Projekt Informejtycy to darmowa platforma online, oferująca edukację informatyczną dla każdego, niezależnie od statusu materialnego, wieku czy doświadczenia. Umożliwia naukę programowania i algorytmiki poprzez zadania i unikalne ćwiczenia, takie jak debugowanie kodu.\n\nAKTUALIZACJA 2.0\nNowości:\n - Dodano nowy wymiar - Stambuł wraz z jego czterema biomami\n - Dodano różne struktury w stambule\n - Nowy boss - Wilk Alfa z nowymi atakami i watahą Zalesiów\n - Dodano Pałkę Zielińskiego i Napierśnik Zmysia\n - Dodano zestawy drewna stambułowego i zarzykowego\n - Dodano rozmnażanie zarzyków\n - Dodano możliwość testamentowania graczy\n - Dodano vape i papierosa\n - Dodano ranking kaucji (/kaucja top)\n - Nowa płyta muzyczna - \"Tung Tung Tung Sahur\"\n - Nowe osiągnięcia\nZmiany:\n - Debuff na mace i włócznię\n - Podniesiono limit zbroi\n - Zbalansowano nagrody z kaucjomatu\n - Ograniczono dropy dark glowstone'a do 4\n - Zoptymalizowano wideo na ekranie głównym (teraz mod waży mniej niż interstellar xd)\nPoprawki:\n - Maszyny nie usuwają już przedmiotów po zniszczeniu\n - Naprawiono błędy Zmysia i Wilka Alfy\n - Naprawiono renderowanie z Sodium\n - Odseparowano anticheata\n - Wiele innych poprawek",
+  "authors": ["DawkaWody"],
+  "contributors": ["troublemak3r", "gumabalono2", "sevlowdev", "informejtyk3244"],
+  "contact": {
+    "homepage": "https://informejtycy.pl"
+  },
+  "license": "MIT",
+  "icon": "assets/informejtycy/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "daw.ka.informejtycy.client.InformejtycyDataGenerator"
+    ],
+    "client": [
+      "daw.ka.informejtycy.client.InformejtycyClient"
+    ],
+    "main": [
+      "daw.ka.informejtycy.Informejtycy"
+    ]
+  },
+  "mixins": [
+    "informejtycy.mixins.json",
+    {
+      "config": "informejtycy.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": ">=0.165.0",
+    "minecraft": "${minecraft_version}",
+    "java": ">=25"
+  }
+}

@@ -1,3 +1,7 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import net.fabricmc.loom.configuration.IncludeConfigurations
+
 plugins {
     id 'fabric-loom' version '1.19-SNAPSHOT'
     id 'maven-publish'
@@ -34,6 +38,21 @@ fabricApi {
     }
 }
 
+// Jar-in-jar buckets: commonInclude goes into both jars, clientInclude/serverInclude into one side only.
+// Do not use Loom's `include` directly: it is what Loom nests into the client jar, so it is fed from
+// commonInclude + clientInclude below.
+configurations {
+    commonInclude { canBeConsumed = false; canBeResolved = false }
+    clientInclude { canBeConsumed = false; canBeResolved = false }
+    serverInclude { canBeConsumed = false; canBeResolved = false }
+    include.extendsFrom commonInclude, clientInclude
+    serverJarInclude {
+        canBeConsumed = false
+        canBeResolved = false
+        extendsFrom commonInclude, serverInclude
+    }
+}
+
 repositories {
     // Add repositories to retrieve artifacts from in here.
     // You should only use this when depending on other mods because
@@ -52,52 +71,62 @@ dependencies {
     implementation 'org.slf4j:slf4j-api:2.0.7'
     // Discord IPC
     implementation 'org.json:json:20231013'
-    include 'org.json:json:20231013'
-    include 'com.kohlschutter.junixsocket:junixsocket-common:2.6.2'
+    clientInclude 'org.json:json:20231013'
+    clientInclude 'com.kohlschutter.junixsocket:junixsocket-common:2.6.2'
     implementation 'com.kohlschutter.junixsocket:junixsocket-common:2.6.2'
-    include 'com.kohlschutter.junixsocket:junixsocket-native-common:2.6.2'
+    clientInclude 'com.kohlschutter.junixsocket:junixsocket-native-common:2.6.2'
     implementation 'com.kohlschutter.junixsocket:junixsocket-native-common:2.6.2'
     // Title screen video decoding
     implementation 'org.jcodec:jcodec:0.2.5'
-    include 'org.jcodec:jcodec:0.2.5'
-}
+    clientInclude 'org.jcodec:jcodec:0.2.5'
 
-processResources {
-    inputs.property("version", project.mod_version)
-    inputs.property("minecraft_version", project.minecraft_version)
-    inputs.property("loader_version", project.loader_version)
-    filteringCharset = "UTF-8"
-
-    filesMatching("fabric.mod.json") {
-        expand("version": project.mod_version,
-                "minecraft_version": project.minecraft_version,
-                "loader_version": project.loader_version)
+    // Anticheat, only when settings.gradle included its build (anticheat_path). Bundled into the jars
+    // only, never on the dev run classpath. The server needs the same obfuscated client jar the players
+    // get, because it measures the client's classes against its own copy.
+    if (gradle.includedBuilds.any { it.name == 'anticheat' }) {
+        def anticheatRelease = { capabilities { requireCapability 'daw.ka:informejtycy-anticheat-release' } }
+        clientInclude('daw.ka:informejtycy-anticheat', anticheatRelease)
+        serverInclude('daw.ka:informejtycy-anticheat', anticheatRelease)
+        serverInclude 'daw.ka:informejtycy-anticheat-server'
     }
 }
 
-tasks.register('exposeVersion') {
-    def outputDir = layout.buildDirectory.dir("generated/version").get().asFile
-    inputs.property("version", project.version)
-    inputs.property("minecraft_version", project.minecraft_version)
+// fabric.mod.json lives in src/main/templates and is expanded by its own task instead of a
+// filesMatching() in processResources: IntelliJ cannot mirror per-file filtering ("Cannot resolve
+// resource filtering of MatchingCopyAction") and expanding all resources would corrupt binary files.
+def generateModJson = tasks.register('generateModJson', Copy) {
+    def props = [
+            version          : project.mod_version,
+            minecraft_version: project.minecraft_version,
+            loader_version   : project.loader_version,
+    ]
+    inputs.properties(props)
+    from 'src/main/templates'
+    include 'fabric.mod.json'
+    filteringCharset = 'UTF-8'
+    expand(props)
+    into layout.buildDirectory.dir('generated/modJson')
+}
+
+// version/version.properties, read by the Discord rich presence.
+def exposeVersion = tasks.register('exposeVersion') {
+    def outputDir = layout.buildDirectory.dir('generated/versionResources')
+    def text = "mod_version=${project.mod_version}\nminecraft_version=${project.minecraft_version}\n"
+    inputs.property('text', text)
     outputs.dir(outputDir)
-
     doLast {
-        def file = new File(outputDir, "version.properties")
+        def file = outputDir.get().file('version/version.properties').asFile
         file.parentFile.mkdirs()
-        file.text = "mod_version=${project.mod_version}\nminecraft_version=${project.minecraft_version}\n"
+        file.text = text
     }
 }
-sourceSets.main.resources.srcDir(layout.buildDirectory.dir("generated"))
-tasks.named("processResources") {
-    dependsOn("exposeVersion")
-}
-tasks.named("processResources") {
-    dependsOn("compileJava")
-}
-afterEvaluate {
-    tasks.named("sourcesJar") {
-        dependsOn("exposeVersion", 'compileClientJava', 'compileJava', 'compileTestJava')
-    }
+
+sourceSets.main.resources {
+    // Task outputs as source dirs: processResources, sourcesJar and the IDE pick up the task dependency.
+    srcDir generateModJson
+    srcDir exposeVersion
+    // Datagen's cache (src/main/generated/.cache) is not a resource.
+    exclude '.cache/**'
 }
 
 tasks.named("runServer") {
@@ -152,11 +181,47 @@ java {
     withSourcesJar()
 }
 
+def licenseSuffix = project.archives_base_name
+
+// Client jar: main + client source sets, nests commonInclude + clientInclude (through Loom's include).
 jar {
+    archiveClassifier = 'client'
     from("LICENSE.txt") {
-        rename { "${it}_${project.archives_base_name}" }
+        rename { "${it}_${licenseSuffix}" }
     }
 }
+
+// fabric.mod.json without the client-only entrypoints and mixin configs, for the server jar.
+def serverModJson = tasks.register('serverModJson') {
+    def input = generateModJson.map { it.destinationDir.toPath().resolve('fabric.mod.json').toFile() }
+    def output = layout.buildDirectory.file('serverModJson/fabric.mod.json')
+    inputs.files(generateModJson)
+    outputs.file(output)
+    doLast {
+        def json = new JsonSlurper().parse(input.get(), 'UTF-8')
+        json.entrypoints?.keySet()?.removeAll(['client', 'fabric-datagen'])
+        json.mixins = json.mixins?.findAll { !(it instanceof Map && it.environment == 'client') }
+        def out = output.get().asFile
+        out.parentFile.mkdirs()
+        out.setText(JsonOutput.prettyPrint(JsonOutput.toJson(json)), 'UTF-8')
+    }
+}
+
+// Server jar: main source set only, nests commonInclude + serverInclude.
+def serverJar = tasks.register('serverJar', Jar) {
+    group = 'build'
+    description = 'Assembles the dedicated server jar (no client classes).'
+    archiveClassifier = 'server'
+    from(sourceSets.main.output) {
+        exclude 'fabric.mod.json'
+    }
+    from(serverModJson)
+    from("LICENSE.txt") {
+        rename { "${it}_${licenseSuffix}" }
+    }
+}
+IncludeConfigurations.nestJars(project, serverJar, configurations.serverJarInclude)
+tasks.named('assemble') { dependsOn serverJar }
 
 // configure the maven publication
 publishing {

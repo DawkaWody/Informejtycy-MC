@@ -21,6 +21,9 @@ import java.util.concurrent.TimeUnit;
 public class TitleVideoDecoder implements Runnable {
 	private static final int QUEUE_SIZE = 8;
 	private static final long OFFER_TIMEOUT_MS = 50;
+	// When the decoder falls this many frames behind the playback position (e.g. after the title
+	// screen was hidden while the audio kept playing), seek instead of decoding through the gap.
+	private static final int SEEK_THRESHOLD = 48;
 
 	private record Frame(int index, int[] pixels) {}
 
@@ -31,6 +34,7 @@ public class TitleVideoDecoder implements Runnable {
 	private final Thread thread;
 	private volatile boolean running = true;
 	private volatile boolean restartRequested = false;
+	private volatile int targetFrame = 0;
 
 	public TitleVideoDecoder(ResourceManager resourceManager, Identifier videoId, int frameCount) {
 		this.resourceManager = resourceManager;
@@ -42,6 +46,7 @@ public class TitleVideoDecoder implements Runnable {
 	}
 
 	public int[] poll(int targetFrame) {
+		this.targetFrame = targetFrame;
 		if (restartRequested) return null;
 
 		int[] latest = null;
@@ -88,7 +93,23 @@ public class TitleVideoDecoder implements Runnable {
 		int index = 0;
 
 		Picture picture;
-		while ((picture = grab.getNativeFrame()) != null) {
+		while (true) {
+			if (framesBehind(index) > SEEK_THRESHOLD) {
+				int target = targetFrame;
+				grab.seekToFramePrecise(target);
+				index = target;
+			}
+
+			if ((picture = grab.getNativeFrame()) == null) break;
+
+			// Frames already behind the playback position would be dropped by poll() anyway,
+			// so don't waste time converting and queueing them.
+			if (framesBehind(index) > 0) {
+				index++;
+				if (!running || restartRequested) return;
+				continue;
+			}
+
 			if (rgb == null) {
 				rgb = Picture.create(picture.getWidth(), picture.getHeight(), ColorSpace.RGB);
 				transform = ColorUtil.getTransform(picture.getColor(), ColorSpace.RGB);
@@ -101,6 +122,11 @@ public class TitleVideoDecoder implements Runnable {
 			}
 			if (!running || restartRequested) return;
 		}
+	}
+
+	private int framesBehind(int index) {
+		int behind = Math.floorMod(targetFrame - index, frameCount);
+		return behind < frameCount / 2 ? behind : 0;
 	}
 
 	private static int[] toArgb(Picture rgb, int width, int height) {
