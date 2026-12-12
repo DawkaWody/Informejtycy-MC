@@ -23,7 +23,7 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 
 ### Poprawki i ulepszenia
 - [x] Poprawki anticheata
-- [ ] Więcej poprawek anticheata
+- [x] Więcej poprawek anticheata
 - [x] Zoptymalizowanie wideo na ekranie głównym
 - [x] Naprawienie błędów w kodzie zmysia
 - [x] Ograniczenie dropów dark glowstone'a do 4
@@ -63,9 +63,16 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 - Java 25
 - Gradle
 
-### 2. Uruchom komendy:
+### 2. Sklonuj repozytorium:
 ```shell
 git clone https://github.com/DawkaWody/Informejtycy-MC.git
+```
+
+### 3. Skonfiguruj:
+Jeśli masz dostęp do anticheata, podaj ścieżkę do roota projektu w zmiennej anticheat_path w `gradle.properties`, w przeciwnym wypadku ustaw ją jako pustą (`anticheat_path=`)
+
+### 4. Uruchom komendy:
+```shell
 cd Informejtycy-MC
 .\gradlew runDatagen
 .\gradlew build
