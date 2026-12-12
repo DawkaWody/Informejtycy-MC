@@ -9,19 +9,19 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBrewingProvider;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.minecraft.advancements.Advancement;
-import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.data.recipes.BrewingRecipeBuilder;
+import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
+import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 import org.jspecify.annotations.NonNull;
 
@@ -107,12 +107,12 @@ public class InformejtycyRecipeProvider extends FabricRecipeProvider {
 
 				shaped(RecipeCategory.BREWING, CustomItems.VAPE, 1)
 						.pattern(" F ")
+						.pattern("GPG")
 						.pattern("GBG")
-						.pattern("GSG")
 						.define('F', Items.FIRE_CHARGE)
 						.define('G', Items.GLASS)
 						.define('B', Items.GLASS_BOTTLE)
-						.define('S', CustomBlocks.SILVER_WOLF_BLOCK)
+						.define('P', Items.BLAZE_POWDER)
 						.unlockedBy(getHasName(CustomBlocks.SILVER_WOLF_BLOCK), has(CustomBlocks.SILVER_WOLF_BLOCK))
 						.save(this.output);
 
@@ -158,8 +158,8 @@ public class InformejtycyRecipeProvider extends FabricRecipeProvider {
                         .save(this.output, "trash_can");
 
 				shaped(RecipeCategory.COMBAT, CustomItems.ZMYSIO_CHESTPLATE, 1)
-						.pattern("M M")
-						.pattern("PCP")
+						.pattern("P P")
+						.pattern("MCM")
 						.pattern(" P ")
 						.define('M', CustomItems.ZMYSIO_MILK_BUCKET)
 						.define('C', CustomItems.REINFORCED_INFORMEJTYCY_CHESTPLATE)
