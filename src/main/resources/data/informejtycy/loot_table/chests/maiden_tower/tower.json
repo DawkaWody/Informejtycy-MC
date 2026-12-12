@@ -428,11 +428,6 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "informejtycy:rare_recyclable_bottle",
-          "weight": 4
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:heart_of_the_sea",
           "weight": 3
         },

@@ -74,7 +74,6 @@ public class CustomItemGroups {
 				entries.accept(CustomItems.TALISMAN_OF_SHRIEK);
 				entries.accept(CustomItems.PLUS);
 				entries.accept(CustomItems.RECYCLABLE_BOTTLE);
-				entries.accept(CustomItems.RARE_RECYCLABLE_BOTTLE);
 				entries.accept(CustomItems.NEW_TESTAMENT);
 				entries.accept(CustomItems.VAPE);
 				entries.accept(CustomItems.CIGARETTE);

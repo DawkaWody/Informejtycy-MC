@@ -105,6 +105,17 @@ public class InformejtycyRecipeProvider extends FabricRecipeProvider {
 						.unlockedBy(getHasName(CustomBlocks.DARK_GLOWSTONE), has(CustomBlocks.DARK_GLOWSTONE))
 						.save(this.output);
 
+				shaped(RecipeCategory.BREWING, CustomItems.VAPE, 1)
+						.pattern(" F ")
+						.pattern("GBG")
+						.pattern("GSG")
+						.define('F', Items.FIRE_CHARGE)
+						.define('G', Items.GLASS)
+						.define('B', Items.GLASS_BOTTLE)
+						.define('S', CustomBlocks.SILVER_WOLF_BLOCK)
+						.unlockedBy(getHasName(CustomBlocks.SILVER_WOLF_BLOCK), has(CustomBlocks.SILVER_WOLF_BLOCK))
+						.save(this.output);
+
 				shaped(RecipeCategory.MISC, CustomBlocks.SILVER_WOLF_BLOCK, 1)
 						.pattern("SSS")
 						.pattern("SSS")
@@ -145,6 +156,16 @@ public class InformejtycyRecipeProvider extends FabricRecipeProvider {
                         .define('D', Items.COARSE_DIRT)
                         .unlockedBy(getHasName(Items.IRON_INGOT), has(Items.IRON_INGOT))
                         .save(this.output, "trash_can");
+
+				shaped(RecipeCategory.COMBAT, CustomItems.ZMYSIO_CHESTPLATE, 1)
+						.pattern("M M")
+						.pattern("PCP")
+						.pattern(" P ")
+						.define('M', CustomItems.ZMYSIO_MILK_BUCKET)
+						.define('C', CustomItems.REINFORCED_INFORMEJTYCY_CHESTPLATE)
+						.define('P', CustomItems.PLUS)
+						.unlockedBy(getHasName(CustomItems.PLUS), has(CustomItems.PLUS))
+						.save(this.output, "zmysio_chestplate");
 
                 shaped(RecipeCategory.TRANSPORTATION, CustomItems.ZMYSIO_ELYTRA, 1)
                         .pattern("S S")

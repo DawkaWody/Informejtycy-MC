@@ -448,11 +448,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "informejtycy:rare_recyclable_bottle",
-          "weight": 3
-        },
-        {
-          "type": "minecraft:item",
           "name": "informejtycy:zmysio_milk_bucket",
           "weight": 2
         },

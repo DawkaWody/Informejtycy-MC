@@ -7,8 +7,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
-import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWithEnchantedBonusCondition;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
@@ -34,11 +32,7 @@ public class MobLootTableModifiers {
                 tableBuilder.withPool(LootPool.lootPool()
                         .when(LootItemRandomChanceWithEnchantedBonusCondition
                                 .randomChanceAndLootingBoost(enchantments, 0.15f, 0.05f))
-                        .add(AlternativesEntry.alternatives(
-                                LootItem.lootTableItem(CustomItems.RARE_RECYCLABLE_BOTTLE)
-                                        .when(LootItemRandomChanceCondition.randomChance(0.01f)),
-                                LootItem.lootTableItem(CustomItems.RECYCLABLE_BOTTLE)
-                        )));
+                        .add(LootItem.lootTableItem(CustomItems.RECYCLABLE_BOTTLE)));
 
             } else if (EntityTypes.ENDERMAN.getDefaultLootTable().orElseThrow().equals(key)) {
                 tableBuilder.withPool(LootPool.lootPool()

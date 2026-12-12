@@ -164,7 +164,7 @@ public class CustomItems {
         CIGARETTE = InformejtycyRegistry.registerCustomItem("cigarette", CIGARETTE_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES, CigaretteItem.class);
         PLUS = InformejtycyRegistry.registerItem("plus", PLUS_SETTINGS, CreativeModeTabs.INGREDIENTS);
 		RECYCLABLE_BOTTLE = InformejtycyRegistry.registerItem("recyclable_bottle", RECYCLABLE_BOTTLE_SETTINGS, CreativeModeTabs.INGREDIENTS);
-		RARE_RECYCLABLE_BOTTLE = InformejtycyRegistry.registerItem("rare_recyclable_bottle", RARE_RECYCLABLE_BOTTLE_SETTINGS, CreativeModeTabs.INGREDIENTS);
+		RARE_RECYCLABLE_BOTTLE = InformejtycyRegistry.registerItem("rare_recyclable_bottle", RARE_RECYCLABLE_BOTTLE_SETTINGS, null);
 		ALPHA_WOLF_MASK = InformejtycyRegistry.registerItem("alpha_wolf_mask", ALPHA_WOLF_MASK_SETTINGS, CreativeModeTabs.COMBAT);
 		NEW_TESTAMENT = InformejtycyRegistry.registerCustomItem("new_testament", NEW_TESTAMENT_SETTINGS, CreativeModeTabs.TOOLS_AND_UTILITIES, NewTestamentItem.class);
 		NewTestamentItem.registerDispenserBehavior(NEW_TESTAMENT);

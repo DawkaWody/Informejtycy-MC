@@ -304,17 +304,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "informejtycy:rare_recyclable_bottle",
-          "weight": 3,
-          "functions": [
-            {
-              "function": "minecraft:set_count",
-              "count": 1
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:experience_bottle",
           "weight": 5,
           "functions": [
