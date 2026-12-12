@@ -1,7 +1,15 @@
 package daw.ka.informejtycy.client;
 
 import daw.ka.informejtycy.Informejtycy;
-import daw.ka.informejtycy.client.anticheat.InformejtycyAnticheatClient;
+import daw.ka.informejtycy.client.gui.TitleScreenVideo;
+import daw.ka.informejtycy.client.gui.screen.BrainrotTableScreen;
+import daw.ka.informejtycy.client.gui.screen.RecyclerScreen;
+import daw.ka.informejtycy.client.gui.screen.TheoryForgeScreen;
+import daw.ka.informejtycy.client.gui.tooltip.ClientVapeTooltip;
+import daw.ka.informejtycy.client.particle.StinkAreaParticle;
+import daw.ka.informejtycy.client.particle.StinkParticle;
+import daw.ka.informejtycy.client.renderer.armor.zmysio.ZmysioChestplateModel;
+import daw.ka.informejtycy.client.renderer.armor.zmysio.ZmysioChestplateRenderer;
 import daw.ka.informejtycy.client.renderer.entity.alphawolf.AlphaWolfRenderer;
 import daw.ka.informejtycy.client.renderer.entity.projectile.cigarette.CigaretteProjectileRenderer;
 import daw.ka.informejtycy.client.renderer.entity.projectile.meteor.MeteorProjectileRenderer;
@@ -9,17 +17,8 @@ import daw.ka.informejtycy.client.renderer.entity.projectile.milk.MilkProjectile
 import daw.ka.informejtycy.client.renderer.entity.projectile.rock.RockProjectileRenderer;
 import daw.ka.informejtycy.client.renderer.entity.zarzyk.ZarzykEntityModel;
 import daw.ka.informejtycy.client.renderer.entity.zarzyk.ZarzykEntityRenderer;
-import daw.ka.informejtycy.client.renderer.armor.zmysio.ZmysioChestplateModel;
-import daw.ka.informejtycy.client.renderer.armor.zmysio.ZmysioChestplateRenderer;
 import daw.ka.informejtycy.client.renderer.entity.zmysio.ZmysioEntityModel;
 import daw.ka.informejtycy.client.renderer.entity.zmysio.ZmysioEntityRenderer;
-import daw.ka.informejtycy.client.gui.TitleScreenVideo;
-import daw.ka.informejtycy.client.gui.screen.BrainrotTableScreen;
-import daw.ka.informejtycy.client.gui.screen.RecyclerScreen;
-import daw.ka.informejtycy.client.gui.screen.TheoryForgeScreen;
-import daw.ka.informejtycy.client.particle.StinkAreaParticle;
-import daw.ka.informejtycy.client.particle.StinkParticle;
-import daw.ka.informejtycy.client.gui.tooltip.ClientVapeTooltip;
 import daw.ka.informejtycy.entity.CustomEntities;
 import daw.ka.informejtycy.item.CustomItems;
 import daw.ka.informejtycy.item.component.custom.VapeContents;
@@ -33,15 +32,15 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.WolfRenderer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.network.chat.Component;
-import net.minecraft.ChatFormatting;
 
 public class InformejtycyClient implements ClientModInitializer {
 
@@ -161,7 +160,6 @@ public class InformejtycyClient implements ClientModInitializer {
 			}
 		});
 
-		InformejtycyAnticheatClient.init();
 		initializeDiscord();
 	}
 
