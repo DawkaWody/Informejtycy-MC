@@ -1,0 +1,92 @@
+{
+  "parent": "informejtycy:enter_istanbul",
+  "criteria": {
+    "central_biome": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "informejtycy:central_biome"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "regina_deserts": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "informejtycy:regina_deserts"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "istanbul_hills": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "informejtycy:istanbul_hills"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    },
+    "zarzyk_plains": {
+      "conditions": {
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "biomes": "informejtycy:zarzyk_plains"
+            }
+          }
+        }
+      },
+      "trigger": "minecraft:location"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.informejtycy.explore_istanbul.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "count": 1,
+      "id": "informejtycy:istanbul_sapling"
+    },
+    "title": {
+      "translate": "advancements.informejtycy.explore_istanbul.title"
+    }
+  },
+  "requirements": [
+    [
+      "central_biome"
+    ],
+    [
+      "regina_deserts"
+    ],
+    [
+      "istanbul_hills"
+    ],
+    [
+      "zarzyk_plains"
+    ]
+  ],
+  "rewards": {
+    "experience": 67
+  },
+  "sends_telemetry_event": true
+}

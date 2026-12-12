@@ -11,7 +11,7 @@ Projekt Informejtycy to darmowa platforma online, oferująca edukację informaty
 - [x] Generacja
 - [ ] Struktury (prawie gotowe - antek się leni)
 - [x] Papieros wejściowy
-- [ ] Portal wyjściowy
+- [x] Portal wyjściowy
 
 ### Nowe funkcje
 - [x] Rozmnażanie Zarzyków

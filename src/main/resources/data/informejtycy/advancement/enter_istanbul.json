@@ -1,5 +1,5 @@
 {
-  "parent": "informejtycy:",
+  "parent": "minecraft:adventure/root",
   "criteria": {
     "entered_istanbul": {
       "conditions": {

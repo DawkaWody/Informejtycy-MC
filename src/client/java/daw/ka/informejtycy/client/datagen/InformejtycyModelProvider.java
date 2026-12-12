@@ -103,6 +103,10 @@ public class InformejtycyModelProvider extends FabricModelProvider {
 						.select(Direction.EAST, BlockModelGenerators.Y_ROT_180)
 						.select(Direction.SOUTH, BlockModelGenerators.Y_ROT_270)
 						.select(Direction.WEST, BlockModelGenerators.NOP)));
+		blockStateModelGenerator.blockStateOutput.accept(MultiVariantGenerator.dispatch(CustomBlocks.ISTANBUL_PORTAL)
+				.with(PropertyDispatch.initial(BlockStateProperties.HORIZONTAL_AXIS)
+						.select(Direction.Axis.X, BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(CustomBlocks.ISTANBUL_PORTAL, "_ns")))
+						.select(Direction.Axis.Z, BlockModelGenerators.plainVariant(ModelLocationUtils.getModelLocation(CustomBlocks.ISTANBUL_PORTAL, "_ew")))));
 	}
 
 	private static void createFacingCube(BlockModelGenerators generators, Block block) {

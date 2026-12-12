@@ -113,7 +113,7 @@ public class InformejtycyRecipeProvider extends FabricRecipeProvider {
 						.define('G', Items.GLASS)
 						.define('B', Items.GLASS_BOTTLE)
 						.define('P', Items.BLAZE_POWDER)
-						.unlockedBy(getHasName(CustomBlocks.SILVER_WOLF_BLOCK), has(CustomBlocks.SILVER_WOLF_BLOCK))
+						.unlockedBy(getHasName(Items.BLAZE_POWDER), has(Items.BLAZE_POWDER))
 						.save(this.output);
 
 				shaped(RecipeCategory.MISC, CustomBlocks.SILVER_WOLF_BLOCK, 1)

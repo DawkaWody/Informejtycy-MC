@@ -36,6 +36,7 @@
   "block.informejtycy.istanbul_hanging_sign": "Istanbul Hanging Sign",
   "block.informejtycy.istanbul_leaves": "Istanbul Leaves",
   "block.informejtycy.istanbul_sapling": "Istanbul Sapling",
+  "block.informejtycy.istanbul_portal": "Istanbul Portal",
   "block.informejtycy.potted_istanbul_sapling": "Potted Istanbul Sapling",
   "block.informejtycy.zarzyk_log": "Zarzyk's Log",
   "block.informejtycy.stripped_zarzyk_log": "Stripped Zarzyk's Log",
@@ -294,6 +295,10 @@
   "advancements.informejtycy.breed_zarzyks.description": "Breed two zarzyks together!",
   "advancements.informejtycy.enter_istanbul.title": "Stambuł...",
   "advancements.informejtycy.enter_istanbul.description": "Papierosy i kobiety",
+  "advancements.informejtycy.explore_istanbul.title": "Turkish trip",
+  "advancements.informejtycy.explore_istanbul.description": "Visit every biome of Istanbul",
+  "advancements.informejtycy.get_alpha_wolf_mask.title": "Nosił wilk razy kilka...",
+  "advancements.informejtycy.get_alpha_wolf_mask.description": "Pick up the Alpha Wolf's mask",
 
   "tag.block.informejtycy.istanbul_logs": "istanbul_logs",
   "tag.block.informejtycy.zarzyk_logs": "zarzyk_logs",

@@ -1,0 +1,34 @@
+{
+  "parent": "informejtycy:enter_istanbul",
+  "criteria": {
+    "alpha_wolf_mask": {
+      "conditions": {
+        "items": [
+          {
+            "items": "informejtycy:alpha_wolf_mask"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.informejtycy.get_alpha_wolf_mask.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "count": 1,
+      "id": "informejtycy:alpha_wolf_mask"
+    },
+    "title": {
+      "translate": "advancements.informejtycy.get_alpha_wolf_mask.title"
+    }
+  },
+  "requirements": [
+    [
+      "alpha_wolf_mask"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

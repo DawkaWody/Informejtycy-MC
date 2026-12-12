@@ -36,6 +36,7 @@
   "block.informejtycy.istanbul_hanging_sign": "Stambułowa Wisząca Tabliczka",
   "block.informejtycy.istanbul_leaves": "Stambułowe Liście",
   "block.informejtycy.istanbul_sapling": "Stambułowa Sadzonka",
+  "block.informejtycy.istanbul_portal": "Portal Stambułu",
   "block.informejtycy.potted_istanbul_sapling": "Stambułowa Sadzonka w Doniczce",
   "block.informejtycy.zarzyk_log": "Kłoda Zarzyka",
   "block.informejtycy.stripped_zarzyk_log": "Okorowana Kłoda Zarzyka",
@@ -294,6 +295,10 @@
   "advancements.informejtycy.breed_zarzyks.description": "Rozmnóż zarzyki",
   "advancements.informejtycy.enter_istanbul.title": "Stambuł...",
   "advancements.informejtycy.enter_istanbul.description": "Papierosy i kobiety",
+  "advancements.informejtycy.explore_istanbul.title": "Turecka wycieczka",
+  "advancements.informejtycy.explore_istanbul.description": "Odwiedź każdy biom Stambułu",
+  "advancements.informejtycy.get_alpha_wolf_mask.title": "Nosił wilk razy kilka...",
+  "advancements.informejtycy.get_alpha_wolf_mask.description": "Podnieś maskę Wilka Alfy",
 
   "tag.block.informejtycy.istanbul_logs": "istanbul_logs",
   "tag.block.informejtycy.zarzyk_logs": "zarzyk_logs",

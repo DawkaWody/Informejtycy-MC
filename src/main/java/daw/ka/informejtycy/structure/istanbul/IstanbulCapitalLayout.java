@@ -27,13 +27,13 @@ public final class IstanbulCapitalLayout {
 			new ChunkPos(7, 7), new ChunkPos(-8, 7), new ChunkPos(7, -8), new ChunkPos(-8, -8));
 	private static final int ANCHOR_REACH = 8;
 
-	public static final Identifier EXIT_PORTAL = InformejtycyRegistry.id("exit_portal");
+	public static final Identifier EXIT_PORTAL = InformejtycyRegistry.id("istanbul_exit_portal");
 	public static final Identifier BLUE_MOSQUE = InformejtycyRegistry.id("blue_mosque");
 
 	public static final BoundingBox PORTAL_AREA = new BoundingBox(-20, 0, -20, 19, 0, 19);
 	public static final BoundingBox MOSQUE_AREA = new BoundingBox(-88, 0, -194, 87, 0, -35);
 	public static final BoundingBox FRONT_COURT = new BoundingBox(-32, 0, -34, 31, 0, 0);
-	public static final Direction PORTAL_FRONT = Direction.SOUTH;
+	public static final Direction PORTAL_FRONT = Direction.EAST;
 	public static final Direction MOSQUE_FRONT = Direction.SOUTH;
 
 	public static final int PLAZA_RADIUS = 30;
@@ -44,6 +44,7 @@ public final class IstanbulCapitalLayout {
 	public static final int MAX_RADIUS = 172;
 
 	private static final int BUILDING_GAP = 3;
+	private static final int ENTRANCE_ABOVE_GROUND = 2;
 	private static final float EMPTY_LOT_CHANCE = 0.08F;
 	private static final float SIDEWAYS_CHANCE = 0.15F;
 	private static final int INFILL_ATTEMPTS = 120;
@@ -336,7 +337,7 @@ public final class IstanbulCapitalLayout {
 		BoundingBox local = template.getBoundingBox(new StructurePlaceSettings().setRotation(rotation), BlockPos.ZERO);
 		int minX = centerX - local.getXSpan() / 2;
 		int minZ = centerZ - local.getZSpan() / 2;
-		BlockPos origin = new BlockPos(minX - local.minX(), groundY + 1 - entranceY, minZ - local.minZ());
+		BlockPos origin = new BlockPos(minX - local.minX(), groundY + ENTRANCE_ABOVE_GROUND - entranceY, minZ - local.minZ());
 		BoundingBox box = template.getBoundingBox(new StructurePlaceSettings().setRotation(rotation), origin);
 		return new Building(id, origin, rotation, box, facing, kind);
 	}

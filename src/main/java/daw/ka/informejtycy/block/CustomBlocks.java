@@ -4,6 +4,7 @@ import daw.ka.informejtycy.InformejtycyRegistry;
 import daw.ka.informejtycy.block.custom.BrainrotTableBlock;
 import daw.ka.informejtycy.block.custom.FacingBlock;
 import daw.ka.informejtycy.block.custom.FacingSandBlock;
+import daw.ka.informejtycy.block.custom.IstanbulPortalBlock;
 import daw.ka.informejtycy.block.custom.RecyclerBlock;
 import daw.ka.informejtycy.block.custom.TheoryForgeBlock;
 import daw.ka.informejtycy.block.custom.ZmysioSummoningBlock;
@@ -42,6 +43,7 @@ public class CustomBlocks {
 	public static Block BIDON_CONCRETE;
 	public static Block BIDON_CONCRETE_POWDER;
     public static Block ZMYSIO_SUMMON_ANCHOR;
+	public static Block ISTANBUL_PORTAL;
 	// Brainrots
 	public static Block BOMBARDINO_COCODRILO;
 	public static Block TRALALERO_TRALALA;
@@ -152,6 +154,14 @@ public class CustomBlocks {
 			.instrument(NoteBlockInstrument.SNARE)
 			.strength(0.5F)
 			.sound(SoundType.SAND);
+	public static final BlockBehaviour.Properties ISTANBUL_PORTAL_SETTINGS = BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_CYAN)
+			.noCollision()
+			.strength(-1.0F, 3600000.0F)
+			.noLootTable()
+			.sound(SoundType.GLASS)
+			.lightLevel(_ -> 11)
+			.pushReaction(PushReaction.IMMOVEABLE);
 	// Brainrots
 	public static final BlockBehaviour.Properties BOMBARDINO_COCODRILO_SETTINGS = BlockBehaviour.Properties.of()
 			.strength(40f, 4.0f)
@@ -761,6 +771,10 @@ public class CustomBlocks {
 		POTTED_ZARZYK_SAPLING = InformejtycyRegistry.registerCustomBlockWithoutItem("potted_zarzyk_sapling",
 				POTTED_ZARZYK_SAPLING_SETTINGS,
 				properties -> new FlowerPotBlock(ZARZYK_SAPLING, properties)
+		);
+		ISTANBUL_PORTAL = InformejtycyRegistry.registerCustomBlockWithoutItem("istanbul_portal",
+				ISTANBUL_PORTAL_SETTINGS,
+				IstanbulPortalBlock::new
 		);
 
         FlammableBlockRegistry.getDefaultInstance().add(ISTANBUL_LOG, 5, 5);
