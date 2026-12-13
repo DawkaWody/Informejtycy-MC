@@ -6,14 +6,14 @@
       "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:iron_chain",
-          "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 3 } } ] }
+          "modifier": [ { "type": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 3 } } ] }
       ]
     },
     {
       "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:cobweb",
-          "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 6, "max": 7 } } ] }
+          "modifier": [ { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 6, "max": 7 } } ] }
       ]
     },
     { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:iron_sword" } ] },
@@ -21,7 +21,7 @@
       "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:armadillo_scute",
-          "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 1, "max": 2 } } ] }
+          "modifier": [ { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 1, "max": 2 } } ] }
       ]
     },
     {
@@ -30,9 +30,9 @@
         {
           "type": "minecraft:item",
           "name": "informejtycy:recyclable_bottle",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 8,

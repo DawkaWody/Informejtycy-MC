@@ -5,28 +5,28 @@
       "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:rotten_flesh",
-          "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 16 } } ] }
+          "modifier": [ { "type": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 16 } } ] }
       ]
     },
     {
       "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:bone",
-          "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 8 } } ] }
+          "modifier": [ { "type": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 8 } } ] }
       ]
     },
     {
       "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:cobweb",
-          "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 2 } } ] }
+          "modifier": [ { "type": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 2 } } ] }
       ]
     },
     {
       "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:string",
-          "functions": [ { "function": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 9 } } ] }
+          "modifier": [ { "type": "minecraft:set_count", "count": { "type": "minecraft:constant", "value": 9 } } ] }
       ]
     },
     { "rolls": 1, "entries": [ { "type": "minecraft:item", "name": "minecraft:spider_eye" } ] },
@@ -43,9 +43,9 @@
         {
           "type": "minecraft:item",
           "name": "informejtycy:recyclable_bottle",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 8,

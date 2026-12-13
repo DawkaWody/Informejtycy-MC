@@ -4,8 +4,8 @@
     { "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:gunpowder",
-          "functions": [
-            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 8, "max": 24 } }
+          "modifier": [
+            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 8, "max": 24 } }
           ]
         }
       ]
@@ -13,8 +13,8 @@
     { "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:tnt",
-          "functions": [
-            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 0, "max": 2 } }
+          "modifier": [
+            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 0, "max": 2 } }
           ]
         }
       ]
@@ -25,8 +25,8 @@
     { "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:redstone",
-          "functions": [
-            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 12 } }
+          "modifier": [
+            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 12 } }
           ]
         }
       ]
@@ -37,9 +37,9 @@
         {
           "type": "minecraft:item",
           "name": "informejtycy:recyclable_bottle",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 8,

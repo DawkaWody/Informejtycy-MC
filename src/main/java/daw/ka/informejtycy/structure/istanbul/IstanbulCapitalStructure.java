@@ -38,6 +38,13 @@ public class IstanbulCapitalStructure extends Structure {
 	}
 
 	private static void addPieces(IstanbulCapitalLayout layout, int anchor, StructurePiecesBuilder builder, StructureTemplateManager templates) {
+		BoundingBox anchorArea = IstanbulCapitalLayout.anchorArea(anchor);
+		BoundingBox shaped = CapitalGroundPiece.shapedArea(layout.mosqueBox());
+		if (IstanbulCapitalLayout.intersectsXZ(anchorArea, shaped)) {
+			builder.addPiece(new CapitalGroundPiece(new BoundingBox(Math.max(anchorArea.minX(), shaped.minX()), 0, Math.max(anchorArea.minZ(), shaped.minZ()),
+					Math.min(anchorArea.maxX(), shaped.maxX()), 0, Math.min(anchorArea.maxZ(), shaped.maxZ())), layout.groundY(), layout.mosqueBox()));
+		}
+
 		for (IstanbulCapitalLayout.Building building : layout.buildings()) {
 			if (IstanbulCapitalLayout.anchorFor(building.box()) != anchor) continue;
 			SinglePoolElement element = StructurePoolElement.single(building.template().toString())
@@ -62,6 +69,11 @@ public class IstanbulCapitalStructure extends Structure {
 						.toList();
 				builder.addPiece(new CapitalRoadPiece(box, layout.mosquePresent(), nearby));
 			}
+		}
+
+		BlockPos statue = layout.alphaWolfStatue();
+		if (statue != null && IstanbulCapitalLayout.anchorFor(new BoundingBox(statue)) == anchor) {
+			builder.addPiece(new AlphaWolfStatuePiece(statue));
 		}
 
 		for (IstanbulCapitalLayout.Resident resident : layout.residents()) {

@@ -26,6 +26,9 @@ import java.util.Set;
 public class CapitalRoadPiece extends StructurePiece {
 	private static final int LAMP_SPACING = 16;
 	private static final double LAMP_OFFSET = IstanbulCapitalLayout.AVENUE_HALF_WIDTH + 1.5;
+	// The path from the exit portal's north side to the blue mosque's plaza, paved like the plaza itself
+	private static final BoundingBox MOSQUE_PATH = new BoundingBox(-5, 0, -34, 4, 0, -3);
+	private static final int MOSQUE_PATH_LAMP_SPACING = 8;
 	private static final List<BlockPos> LAMPS = createLamps();
 	private static final Set<Block> NATURAL_GROUND = Set.of(
 			Blocks.SAND, Blocks.RED_SAND, Blocks.TERRACOTTA, Blocks.DYED_TERRACOTTA.red(), Blocks.COARSE_DIRT, Blocks.DIRT,
@@ -69,9 +72,9 @@ public class CapitalRoadPiece extends StructurePiece {
 		for (int x = Math.max(boundingBox.minX(), chunkBox.minX()); x <= Math.min(boundingBox.maxX(), chunkBox.maxX()); x++) {
 			for (int z = Math.max(boundingBox.minZ(), chunkBox.minZ()); z <= Math.min(boundingBox.maxZ(), chunkBox.maxZ()); z++) {
 				BlockState road = roadBlock(x, z, mosquePresent);
-				if (road == null || isInBuilding(x, z, 0)) continue;
+				if (road == null) continue;
 				int top = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z) - 1;
-				if (Math.abs(top - groundY) > 3) continue;
+				if (Math.abs(top - groundY) > 3 || isInBuildingAt(x, top, z)) continue;
 				pos.set(x, top, z);
 				if (!NATURAL_GROUND.contains(level.getBlockState(pos).getBlock())) continue;
 				level.setBlock(pos, road, Block.UPDATE_CLIENTS);
@@ -91,6 +94,14 @@ public class CapitalRoadPiece extends StructurePiece {
 		}
 	}
 
+	// Buildings standing on top of the ground (like the exit portal) still get paved underneath
+	private boolean isInBuildingAt(int x, int y, int z) {
+		for (BoundingBox building : buildings) {
+			if (building.minY() <= y && x >= building.minX() && x <= building.maxX() && z >= building.minZ() && z <= building.maxZ()) return true;
+		}
+		return false;
+	}
+
 	private boolean isInBuilding(int x, int z, int margin) {
 		for (BoundingBox building : buildings) {
 			if (x >= building.minX() - margin && x <= building.maxX() + margin && z >= building.minZ() - margin && z <= building.maxZ() + margin) {
@@ -108,6 +119,7 @@ public class CapitalRoadPiece extends StructurePiece {
 	}
 
 	public static BlockState roadBlock(int x, int z, boolean mosquePresent) {
+		if (mosquePresent && MOSQUE_PATH.isInside(x, 0, z)) return mosquePath(x, z);
 		double distance = Math.sqrt((double) x * x + (double) z * z);
 		if (distance <= IstanbulCapitalLayout.PLAZA_RADIUS) {
 			if (distance < 2.5) return Blocks.CHISELED_SANDSTONE.defaultBlockState();
@@ -136,8 +148,22 @@ public class CapitalRoadPiece extends StructurePiece {
 		return Blocks.SMOOTH_RED_SANDSTONE.defaultBlockState();
 	}
 
+	private static BlockState mosquePath(int x, int z) {
+		if (x == MOSQUE_PATH.minX() || x == MOSQUE_PATH.maxX()) return Blocks.STONE_BRICKS.defaultBlockState();
+		int roll = Math.floorMod((int) Mth.getSeed(x, 0, z) >>> 8, 100);
+		if (roll < 30) return Blocks.ANDESITE.defaultBlockState();
+		if (roll < 58) return Blocks.STONE.defaultBlockState();
+		if (roll < 75) return Blocks.POLISHED_ANDESITE.defaultBlockState();
+		if (roll < 89) return Blocks.SMOOTH_STONE.defaultBlockState();
+		return Blocks.CRACKED_STONE_BRICKS.defaultBlockState();
+	}
+
 	private static List<BlockPos> createLamps() {
 		List<BlockPos> lamps = new ArrayList<>();
+		for (int z = MOSQUE_PATH.maxZ() - 5; z >= MOSQUE_PATH.minZ() + 2; z -= MOSQUE_PATH_LAMP_SPACING) {
+			lamps.add(new BlockPos(MOSQUE_PATH.minX() - 2, 0, z));
+			lamps.add(new BlockPos(MOSQUE_PATH.maxX() + 2, 0, z));
+		}
 		int end = IstanbulCapitalLayout.RING_ROADS[IstanbulCapitalLayout.RING_ROADS.length - 1];
 		for (int i = 0; i < IstanbulCapitalLayout.AVENUE_COUNT; i++) {
 			double angle = IstanbulCapitalLayout.avenueAngle(i);

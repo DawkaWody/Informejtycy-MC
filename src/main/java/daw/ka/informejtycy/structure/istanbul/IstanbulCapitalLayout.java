@@ -16,6 +16,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,17 +25,21 @@ import java.util.Optional;
 public final class IstanbulCapitalLayout {
 	public static final List<ChunkPos> ANCHORS = List.of(
 			new ChunkPos(0, 0), new ChunkPos(0, -7),
-			new ChunkPos(7, 7), new ChunkPos(-8, 7), new ChunkPos(7, -8), new ChunkPos(-8, -8));
+			new ChunkPos(7, 7), new ChunkPos(-8, 7), new ChunkPos(7, -8), new ChunkPos(-8, -8),
+			new ChunkPos(0, -9), new ChunkPos(0, -10));
 	private static final int ANCHOR_REACH = 8;
 
 	public static final Identifier EXIT_PORTAL = InformejtycyRegistry.id("istanbul_exit_portal");
 	public static final Identifier BLUE_MOSQUE = InformejtycyRegistry.id("blue_mosque");
 
 	public static final BoundingBox PORTAL_AREA = new BoundingBox(-20, 0, -20, 19, 0, 19);
-	public static final BoundingBox MOSQUE_AREA = new BoundingBox(-88, 0, -194, 87, 0, -35);
+	public static final BoundingBox MOSQUE_AREA = new BoundingBox(-88, 0, -247, 87, 0, -35);
 	public static final BoundingBox FRONT_COURT = new BoundingBox(-32, 0, -34, 31, 0, 0);
 	public static final Direction PORTAL_FRONT = Direction.EAST;
 	public static final Direction MOSQUE_FRONT = Direction.SOUTH;
+	public static final int MOSQUE_PLAZA_Y = 28;
+	// Template position of the alpha wolf statue: in the mosque's inner courtyard, south of the fountain, facing the entrance
+	private static final BlockPos MOSQUE_STATUE = new BlockPos(66, MOSQUE_PLAZA_Y + 5, 149);
 
 	public static final int PLAZA_RADIUS = 30;
 	public static final int[] RING_ROADS = {52, 76, 100, 124, 148};
@@ -44,7 +49,7 @@ public final class IstanbulCapitalLayout {
 	public static final int MAX_RADIUS = 172;
 
 	private static final int BUILDING_GAP = 3;
-	private static final int ENTRANCE_ABOVE_GROUND = 2;
+	private static final int ENTRANCE_ABOVE_GROUND = 1;
 	private static final float EMPTY_LOT_CHANCE = 0.08F;
 	private static final float SIDEWAYS_CHANCE = 0.15F;
 	private static final int INFILL_ATTEMPTS = 120;
@@ -132,6 +137,23 @@ public final class IstanbulCapitalLayout {
 		return residents;
 	}
 
+	public @Nullable BoundingBox mosqueBox() {
+		return buildings.stream().filter(building -> building.template().equals(BLUE_MOSQUE)).findFirst().map(Building::box).orElse(null);
+	}
+
+	public @Nullable BlockPos alphaWolfStatue() {
+		return buildings.stream().filter(building -> building.template().equals(BLUE_MOSQUE)).findFirst()
+				.map(mosque -> StructureTemplate.calculateRelativePosition(new StructurePlaceSettings().setRotation(mosque.rotation()), MOSQUE_STATUE)
+						.offset(mosque.origin()))
+				.orElse(null);
+	}
+
+	public static BoundingBox anchorArea(int anchor) {
+		ChunkPos chunk = ANCHORS.get(anchor);
+		return new BoundingBox(SectionPos.sectionToBlockCoord(chunk.x() - ANCHOR_REACH), 0, SectionPos.sectionToBlockCoord(chunk.z() - ANCHOR_REACH),
+				SectionPos.sectionToBlockCoord(chunk.x() + ANCHOR_REACH, 15), 0, SectionPos.sectionToBlockCoord(chunk.z() + ANCHOR_REACH, 15));
+	}
+
 	public static IstanbulCapitalLayout create(Structure.GenerationContext context) {
 		StructureTemplateManager templates = context.structureTemplateManager();
 		int groundY = context.chunkGenerator().getFirstOccupiedHeight(0, 0, Heightmap.Types.WORLD_SURFACE_WG,
@@ -141,8 +163,8 @@ public final class IstanbulCapitalLayout {
 		IstanbulCapitalLayout layout = new IstanbulCapitalLayout(groundY, mosque.isPresent());
 		RandomSource random = RandomSource.create(context.seed() ^ LAYOUT_SALT);
 
-		portal.ifPresent(template -> layout.buildings.add(layout.centeredIn(EXIT_PORTAL, template, PORTAL_FRONT, PORTAL_AREA)));
-		mosque.ifPresent(template -> layout.buildings.add(layout.centeredIn(BLUE_MOSQUE, template, MOSQUE_FRONT, MOSQUE_AREA)));
+		portal.ifPresent(template -> layout.buildings.add(layout.centeredIn(EXIT_PORTAL, template, PORTAL_FRONT, PORTAL_AREA, 0)));
+		mosque.ifPresent(template -> layout.buildings.add(layout.centeredIn(BLUE_MOSQUE, template, MOSQUE_FRONT, MOSQUE_AREA, MOSQUE_PLAZA_Y + 1)));
 
 		for (Landmark landmark : LANDMARKS) {
 			templates.get(landmark.template()).ifPresent(template -> layout.placeLandmark(landmark, template));
@@ -171,10 +193,10 @@ public final class IstanbulCapitalLayout {
 		return (index + 0.5) * Math.PI * 2.0 / AVENUE_COUNT;
 	}
 
-	private Building centeredIn(Identifier id, StructureTemplate template, Direction front, BoundingBox area) {
+	private Building centeredIn(Identifier id, StructureTemplate template, Direction front, BoundingBox area, int entranceY) {
 		BlockPos center = area.getCenter();
 		return place(id, template, rotationFacing(front, Direction.SOUTH), Direction.SOUTH, Kind.CENTERPIECE,
-				center.getX(), center.getZ(), 1);
+				center.getX(), center.getZ(), entranceY);
 	}
 
 	private void placeLandmark(Landmark landmark, StructureTemplate template) {

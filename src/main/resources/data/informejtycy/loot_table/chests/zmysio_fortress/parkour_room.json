@@ -4,8 +4,8 @@
     { "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:diamond",
-          "functions": [
-            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 7 } }
+          "modifier": [
+            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 7 } }
           ]
         }
       ]
@@ -13,8 +13,8 @@
     { "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:obsidian",
-          "functions": [
-            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 4 } }
+          "modifier": [
+            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 3, "max": 4 } }
           ]
         }
       ]
@@ -22,8 +22,8 @@
     { "rolls": 1,
       "entries": [
         { "type": "minecraft:item", "name": "minecraft:emerald",
-          "functions": [
-            { "function": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 5, "max": 16 } }
+          "modifier": [
+            { "type": "minecraft:set_count", "count": { "type": "minecraft:uniform", "min": 5, "max": 16 } }
           ]
         }
       ]
@@ -34,9 +34,9 @@
         {
           "type": "minecraft:item",
           "name": "informejtycy:recyclable_bottle",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:set_count",
+              "type": "minecraft:set_count",
               "count": {
                 "type": "minecraft:uniform",
                 "min": 8,

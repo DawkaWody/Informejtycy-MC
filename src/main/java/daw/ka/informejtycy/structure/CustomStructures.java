@@ -1,6 +1,8 @@
 package daw.ka.informejtycy.structure;
 
 import daw.ka.informejtycy.InformejtycyRegistry;
+import daw.ka.informejtycy.structure.istanbul.AlphaWolfStatuePiece;
+import daw.ka.informejtycy.structure.istanbul.CapitalGroundPiece;
 import daw.ka.informejtycy.structure.istanbul.CapitalResidentPiece;
 import daw.ka.informejtycy.structure.istanbul.CapitalRoadPiece;
 import daw.ka.informejtycy.structure.istanbul.IstanbulCapitalPlacement;
@@ -18,6 +20,8 @@ public class CustomStructures {
 	public static StructureType<PondStructure> POND;
 	public static StructurePieceType CAPITAL_ROAD_PIECE;
 	public static StructurePieceType CAPITAL_RESIDENT_PIECE;
+	public static StructurePieceType CAPITAL_GROUND_PIECE;
+	public static StructurePieceType ALPHA_WOLF_STATUE_PIECE;
 	public static StructurePieceType POND_PIECE;
 
 	public static void registerAll() {
@@ -25,6 +29,8 @@ public class CustomStructures {
 		POND = registerType("pond", () -> PondStructure.CODEC);
 		CAPITAL_ROAD_PIECE = registerPiece("capital_road", CapitalRoadPiece::new);
 		CAPITAL_RESIDENT_PIECE = registerPiece("capital_resident", CapitalResidentPiece::new);
+		CAPITAL_GROUND_PIECE = registerPiece("capital_ground", CapitalGroundPiece::new);
+		ALPHA_WOLF_STATUE_PIECE = registerPiece("alpha_wolf_statue", AlphaWolfStatuePiece::new);
 		POND_PIECE = registerPiece("pond", PondPiece::new);
 		Registry.register(BuiltInRegistries.STRUCTURE_PLACEMENT, InformejtycyRegistry.id("istanbul_capital"), IstanbulCapitalPlacement.CODEC);
 	}

@@ -1,36 +1,6 @@
 # Minecraft - Informejtycy mod
 Projekt Informejtycy to darmowa platforma online, oferująca edukację informatyczną dla każdego, niezależnie od statusu materialnego, wieku czy doświadczenia. Umożliwia naukę programowania i algorytmiki poprzez zadania i unikalne ćwiczenia, takie jak debugowanie kodu.
 
-## PLANOWANE DODATKI / ZMIANY (v 2.0)
-### Stambuł
-- [x] Zestawy drewna - istanbul, zarzyk
-- [x] Generacja drzew
-- [x] Boss - Wilk Alfa
-- [x] Features
-- [x] Biomy
-- [x] Generacja
-- [ ] Struktury (prawie gotowe - antek się leni)
-- [x] Papieros wejściowy
-- [x] Portal wyjściowy
-
-### Nowe funkcje
-- [x] Rozmnażanie Zarzyków
-- [x] Vape
-- [x] Testamentowanie
-- [x] Ranking kaucji
-- [x] Zmysio chestplate
-- [x] Zei-linsky's Drumstick
-
-### Poprawki i ulepszenia
-- [x] Poprawki anticheata
-- [x] Więcej poprawek anticheata
-- [x] Zoptymalizowanie wideo na ekranie głównym
-- [x] Naprawienie błędów w kodzie zmysia
-- [x] Ograniczenie dropów dark glowstone'a do 4
-- [x] Skalowanie loga w menu opcji
-- [x] Rebalance na bronie: mace i spear
-- [ ] Różne inne bugi
-
 ## AKTUALIZACJA 2.0
 ### Nowości:
    - Dodano nowy wymiar - Stambuł wraz z jego czterema biomami

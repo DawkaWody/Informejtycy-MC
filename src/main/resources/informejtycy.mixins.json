@@ -15,7 +15,11 @@
     "LivingEntityAccessor",
     "MixinLungeCooldown",
     "VillagerTypeAccessor",
-    "MixinBeardifierTowerAlpha"
+    "MixinBeardifierTowerAlpha",
+    "MixinBeardifierCapitalGround",
+    "MixinNoiseCapitalGround",
+    "MixinNoiseChunkCapitalGround",
+    "MixinMosqueDecoration"
   ],
   "injectors": {
     "defaultRequire": 1
