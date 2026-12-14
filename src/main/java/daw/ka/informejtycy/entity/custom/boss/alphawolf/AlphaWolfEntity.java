@@ -75,6 +75,9 @@ public class AlphaWolfEntity extends Monster {
 			SynchedEntityData.defineId(AlphaWolfEntity.class, EntityDataSerializers.BOOLEAN);
 	private static final EntityDataAccessor<ItemStack> STOLEN_ITEM =
 			SynchedEntityData.defineId(AlphaWolfEntity.class, EntityDataSerializers.ITEM_STACK);
+	// Set by /wilk health past the vanilla 1024 max health cap; 0 = use the attribute.
+	private static final EntityDataAccessor<Float> MAX_HEALTH_OVERRIDE =
+			SynchedEntityData.defineId(AlphaWolfEntity.class, EntityDataSerializers.FLOAT);
 
 	public static final int AWAKEN_TICKS_PER_FRAME = 4;
 	private static final float ATTACK_RADIUS = 25.0f;
@@ -117,6 +120,7 @@ public class AlphaWolfEntity extends Monster {
 	private boolean carryingStolenItem;
 	private boolean rewarded;
 	private int nextVoiceTick;
+	private float damageMultiplier = 1.0f;
 
 	public AlphaWolfEntity(EntityType<? extends Monster> entityType, Level level) {
 		super(entityType, level);
@@ -149,6 +153,7 @@ public class AlphaWolfEntity extends Monster {
 		builder.define(PHASE, AlphaWolfPhase.STATUE.ordinal());
 		builder.define(SHIELDED, false);
 		builder.define(STOLEN_ITEM, ItemStack.EMPTY);
+		builder.define(MAX_HEALTH_OVERRIDE, 0f);
 	}
 
 	@Override
@@ -176,11 +181,15 @@ public class AlphaWolfEntity extends Monster {
 		if (getPhase() == AlphaWolfPhase.DEAD && getKillerId() != null) {
 			output.putString("KillerId", getKillerId().toString());
 		}
+		output.putFloat("DamageMultiplier", damageMultiplier);
+		output.putFloat("MaxHealthOverride", entityData.get(MAX_HEALTH_OVERRIDE));
 		damageBoard.save(output);
 	}
 
 	@Override
 	protected void readAdditionalSaveData(@NonNull ValueInput input) {
+		// Before super, which clamps the saved health to getMaxHealth().
+		entityData.set(MAX_HEALTH_OVERRIDE, input.getFloatOr("MaxHealthOverride", 0f));
 		super.readAdditionalSaveData(input);
 		setPhase(AlphaWolfPhase.values()[input.getIntOr("Phase", 0)]);
 		setShielded(input.getBooleanOr("Shielded", false));
@@ -193,6 +202,7 @@ public class AlphaWolfEntity extends Monster {
 		killerId = null;
 		String killerIdStr = input.getStringOr("KillerId", "");
 		if (!killerIdStr.isEmpty()) killerId = UUID.fromString(killerIdStr);
+		damageMultiplier = input.getFloatOr("DamageMultiplier", 1.0f);
 		damageBoard.load(input);
 		setRemainingFireTicks(getRemainingFireTicks());
 	}
@@ -557,6 +567,26 @@ public class AlphaWolfEntity extends Monster {
 				.add(Attributes.FOLLOW_RANGE, ATTACK_RADIUS)
 				.add(Attributes.SCALE, AlphaWolfPhase.STATUE.scale)
 				.add(Attributes.STEP_HEIGHT, 2.0);
+	}
+
+	// Scales every hit this boss lands (see MixinAlphaWolfBoss).
+	public float getDamageMultiplier() {
+		return damageMultiplier;
+	}
+
+	public void setDamageMultiplier(float multiplier) {
+		damageMultiplier = multiplier;
+	}
+
+	// Raises max health when the new value doesn't fit under it.
+	public void setBossHealth(float health) {
+		if (health > getMaxHealth()) entityData.set(MAX_HEALTH_OVERRIDE, health);
+		setHealth(health);
+	}
+
+	// Applied over getMaxHealth() by MixinAlphaWolfBoss; 0 = none.
+	public float getMaxHealthOverride() {
+		return entityData.get(MAX_HEALTH_OVERRIDE);
 	}
 
 	public AlphaWolfPhase getPhase() {

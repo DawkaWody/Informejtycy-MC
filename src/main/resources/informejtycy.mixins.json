@@ -19,7 +19,8 @@
     "MixinBeardifierCapitalGround",
     "MixinNoiseCapitalGround",
     "MixinNoiseChunkCapitalGround",
-    "MixinMosqueDecoration"
+    "MixinMosqueDecoration",
+    "MixinAlphaWolfBoss"
   ],
   "injectors": {
     "defaultRequire": 1

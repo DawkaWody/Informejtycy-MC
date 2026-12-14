@@ -19,7 +19,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.EnumSet;
 
 public class SummonPackGoal extends Goal {
-	private static final int COOLDOWN = 600;
+	private static final int COOLDOWN = 1200;
 	private static final int WINDUP_TICKS = 30;
 	private static final int PACK_SIZE = 3;
 	private static final float MIN_GAP = 1.5f;
