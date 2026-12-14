@@ -54,13 +54,14 @@ public class WilkCommand {
                              BiConsumer<AlphaWolfEntity, Float> change, float value) throws CommandSyntaxException {
         List<AlphaWolfEntity> wolves = selected ? selectedWolves(ctx) : loadedWolves(ctx.getSource());
         if (wolves.isEmpty()) {
-            ctx.getSource().sendFailure(Component.translatable("command.informejtycy.wilk.none"));
+            ctx.getSource().sendFailure(Component.translatableWithFallback("command.informejtycy.wilk.none", "No loaded Alpha Wolf found"));
             return 0;
         }
 
         for (AlphaWolfEntity wolf : wolves) {
             change.accept(wolf, value);
-            ctx.getSource().sendSuccess(() -> Component.translatable("command.informejtycy.wilk.status",
+            ctx.getSource().sendSuccess(() -> Component.translatableWithFallback("command.informejtycy.wilk.status",
+                    "Alpha Wolf at %s (%s): damage x%s, health %s/%s",
                     wolf.blockPosition().toShortString(), wolf.level().dimension().identifier().toString(),
                     format(wolf.getDamageMultiplier()), format(wolf.getHealth()), format(wolf.getMaxHealth())), true);
         }
