@@ -253,6 +253,8 @@
   "tooltip.informejtycy.new_testament.line2": "bezpłatnego rozpowszechniania",
 
   "command.informejtycy.recycle_score.header": "Top 5 recyclers",
+  "command.informejtycy.wilk.none": "No loaded Alpha Wolf found",
+  "command.informejtycy.wilk.status": "Alpha Wolf at %s (%s): damage x%s, health %s/%s",
   "command.informejtycy.recycle_score.player": "%s recycled %s bottles",
 
   "itemgroup.informejtycy.informejtycy": "Informejtycy mod",

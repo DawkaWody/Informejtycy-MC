@@ -117,6 +117,9 @@ public class AlphaWolfEntity extends Monster {
 	private boolean carryingStolenItem;
 	private boolean rewarded;
 	private int nextVoiceTick;
+	private float damageMultiplier = 1.0f;
+	// Set by /wilk health past the vanilla 1024 cap; 0 = use the attribute. Server-only, so old clients still fit.
+	private float maxHealthOverride;
 
 	public AlphaWolfEntity(EntityType<? extends Monster> entityType, Level level) {
 		super(entityType, level);
@@ -176,11 +179,15 @@ public class AlphaWolfEntity extends Monster {
 		if (getPhase() == AlphaWolfPhase.DEAD && getKillerId() != null) {
 			output.putString("KillerId", getKillerId().toString());
 		}
+		output.putFloat("DamageMultiplier", damageMultiplier);
+		output.putFloat("MaxHealthOverride", maxHealthOverride);
 		damageBoard.save(output);
 	}
 
 	@Override
 	protected void readAdditionalSaveData(@NonNull ValueInput input) {
+		// Before super, which clamps the saved health to getMaxHealth().
+		maxHealthOverride = input.getFloatOr("MaxHealthOverride", 0f);
 		super.readAdditionalSaveData(input);
 		setPhase(AlphaWolfPhase.values()[input.getIntOr("Phase", 0)]);
 		setShielded(input.getBooleanOr("Shielded", false));
@@ -193,6 +200,7 @@ public class AlphaWolfEntity extends Monster {
 		killerId = null;
 		String killerIdStr = input.getStringOr("KillerId", "");
 		if (!killerIdStr.isEmpty()) killerId = UUID.fromString(killerIdStr);
+		damageMultiplier = input.getFloatOr("DamageMultiplier", 1.0f);
 		damageBoard.load(input);
 		setRemainingFireTicks(getRemainingFireTicks());
 	}
@@ -557,6 +565,26 @@ public class AlphaWolfEntity extends Monster {
 				.add(Attributes.FOLLOW_RANGE, ATTACK_RADIUS)
 				.add(Attributes.SCALE, AlphaWolfPhase.STATUE.scale)
 				.add(Attributes.STEP_HEIGHT, 2.0);
+	}
+
+	// Scales every hit this boss lands (see MixinAlphaWolfBoss).
+	public float getDamageMultiplier() {
+		return damageMultiplier;
+	}
+
+	public void setDamageMultiplier(float multiplier) {
+		damageMultiplier = multiplier;
+	}
+
+	// Raises max health when the new value doesn't fit under it.
+	public void setBossHealth(float health) {
+		if (health > getMaxHealth()) maxHealthOverride = health;
+		setHealth(health);
+	}
+
+	// Applied over getMaxHealth() by MixinAlphaWolfBoss; 0 = none.
+	public float getMaxHealthOverride() {
+		return maxHealthOverride;
 	}
 
 	public AlphaWolfPhase getPhase() {

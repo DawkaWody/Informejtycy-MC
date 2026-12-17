@@ -253,6 +253,8 @@
   "tooltip.informejtycy.new_testament.line2": "bezpłatnego rozpowszechniania",
 
   "command.informejtycy.recycle_score.header": "Top 5 kaucjuszy",
+  "command.informejtycy.wilk.none": "Nie znaleziono załadowanego Wilka Alfy",
+  "command.informejtycy.wilk.status": "Wilk Alfa na %s (%s): obrażenia x%s, zdrowie %s/%s",
   "command.informejtycy.recycle_score.player": "%s przetworzył %s butelek kaucyjnych",
 
   "itemgroup.informejtycy.informejtycy": "Informejtycy mod",
