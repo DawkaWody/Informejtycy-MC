@@ -87,7 +87,20 @@ public class InformejtycyItemTagProvider extends FabricTagsProvider.ItemTagsProv
 				.add(key(CustomItems.REINFORCED_INFORMEJTYCY_LEGGINGS))
 				.add(key(CustomItems.REINFORCED_INFORMEJTYCY_BOOTS))
 				.add(key(CustomItems.PRESIDENT_HELMET))
-				.add(key(CustomItems.ZMYSIO_CHESTPLATE));
+				.add(key(CustomItems.ZMYSIO_CHESTPLATE))
+				.add(key(CustomItems.ZMYSIO_ELYTRA));
+		tag(ItemTags.EQUIPPABLE_ENCHANTABLE)
+				.add(key(CustomItems.INFORMEJTYCY_HELMET))
+				.add(key(CustomItems.INFORMEJTYCY_CHESTPLATE))
+				.add(key(CustomItems.INFORMEJTYCY_LEGGINGS))
+				.add(key(CustomItems.INFORMEJTYCY_BOOTS))
+				.add(key(CustomItems.REINFORCED_INFORMEJTYCY_HELMET))
+				.add(key(CustomItems.REINFORCED_INFORMEJTYCY_CHESTPLATE))
+				.add(key(CustomItems.REINFORCED_INFORMEJTYCY_LEGGINGS))
+				.add(key(CustomItems.REINFORCED_INFORMEJTYCY_BOOTS))
+				.add(key(CustomItems.PRESIDENT_HELMET))
+				.add(key(CustomItems.ZMYSIO_CHESTPLATE))
+				.add(key(CustomItems.ZMYSIO_ELYTRA));
 
 		tag(CustomTags.Items.ISTANBUL_LOGS)
 				.add(key(CustomBlocks.ISTANBUL_LOG.asItem()))
